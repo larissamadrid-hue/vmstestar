@@ -1,0 +1,188 @@
+# Jaehyuck — X (Twitter) Posts
+# Add new posts separated by ---
+# Drop images in this folder and set Image: filename.jpg (or Image: none)
+
+Chapter: 1, 2, 3
+Time: 5h
+Likes: 13
+Reposts: 1
+Image: none
+Text: Missing someone I only ever got to know through the awful things people said about them.
+Comments:
+mingyu | Mingyu | @jmingyu_fm | 4h | Hyung check KakaoTalk when you get a minute, are you coming to practice tonight?
+jihoon | Jihoon | @jihoonjjjj | 3h | Stop vagueposting at noon.
+
+---
+
+Chapter: 3
+Time: 2h
+Likes: 20
+Reposts: 11
+Image: none
+Text: It's a joke how many stains people honestly think you can just wash out with soap and water.
+Comments:
+jihoon | Jihoon | @jihoonjjjj | 1h | What are you talking about now.
+mingyu | Mingyu | @jmingyu_fm | 45m | Did something spill on your jacket at Dohyeon's last night??
+
+---
+
+Chapter: 5
+Time: 18m
+Likes: 2
+Reposts: 
+Image: none
+Text: The fabric on this jacket is itchy as hell, but I just can't bring myself to stop wearing it.
+
+---
+
+Chapter: 5
+Time: 2h
+Likes: 5
+Reposts: 2
+Image: none
+Text: The apple doesn't fall far from the tree.
+Comments:
+mingyu | Mingyu | @jmingyu_fm | 1h | Hyung, are you okay? You haven't answered my messages since yesterday.
+
+---
+
+Chapter: 6
+Time: 2h
+Likes: 20
+Reposts: 45
+Image: none
+Text: The problem with settling old bills is that interest built up so much nobody's gonna be able to afford it.
+
+---
+
+Chapter: 6
+Time: 2h
+Likes: 3
+Reposts: 3
+Image: none
+Text: a bunch of memories that were never even supposed to be mine.
+Comments:
+jihoon | Jihoon | @jihoonjjjj | 1h | Pick up your phone.
+mingyu | Mingyu | @jmingyu_fm | 42m | Hyung seriously where are you right now, please reply.
+
+---
+Chapter: 1, 2, 3, 4, 5, 6
+Time: 4d
+Likes: 8
+Reposts: 1
+Image: none
+Text: Quiet evening shift at the residential clinic. Left dinner on the counter for Suhwan and Grandma before heading out.
+Comments:
+suhwan | Suhwan | @suhwan_gg | 4d | ate half. thanks.
+kyu | Kyu | @kyu_gg | 4d | Clinic's been busy this week, watch your back on the late walk home.
+
+---
+Chapter: 1, 2, 3, 4, 5, 6
+Time: 7d
+Likes: 9
+Reposts: 0
+Image: none
+Text: Mingyu sent me three voice memos from the rehearsal basement before noon. Good energy as always.
+Comments:
+mingyu | Mingyu | @jmingyu_fm | 7d | Wait until you hear take #4!!
+siwoo | Siwoo | @sihaos | 7d | polite as ever Ruler lol
+
+---
+Chapter: 1, 2, 3, 4, 5, 6
+Time: 12d
+Likes: 4
+Reposts: 0
+Image: none
+Text: Played through the whole horror campaign with Jihoon on voice chat. Funny how games try so hard to make shadows scary when quiet rooms in real life do it effortlessly.
+Comments:
+jihoon | Jihoon | @jihoonjjjj | 12d | hyung you didn't flinch once during the basement level lol
+
+---
+Chapter: 1, 2, 3, 4, 5, 6
+Time: 19d
+Likes: 2
+Reposts: 0
+Image: none
+Text: Woke up at 3 AM and stared at the ceiling for two hours trying to remember one good reason to keep getting up at all. Everything feels heavy and loud even when the house is asleep.
+
+---
+Chapter: 1, 2, 3, 4, 5, 6
+Time: 26d
+Likes: 5
+Reposts: 0
+Image: none
+Text: Beat the final chapter of that detective RPG at dawn. People really believe if you erase the save file, none of the choices still sit inside your head.
+
+---
+Chapter: 1, 2, 3, 4, 5, 6
+Time: 34d
+Likes: 1
+Reposts: 0
+Image: none
+Text: Sometimes on the night shift I listen to a patient's monitor flatline on the floor above and wonder how peaceful it must feel when the noise finally stops for good.
+
+---
+Chapter: 1, 2, 3, 4, 5, 6
+Time: 45d
+Likes: 4
+Reposts: 0
+Image: none
+Text: Carried Suhwan through two ranked placements before dinner. He barely spoke on mic, just like always.
+Comments:
+suhwan | Suhwan | @suhwan_gg | 45d | thanks for the carry.
+
+---
+Chapter: 1, 2, 3, 4, 5, 6
+Time: 58d
+Likes: 0
+Reposts: 0
+Image: none
+Text: Stood on the pedestrian overpass above the rail tracks until my hands went numb. Nobody stops to look up when you stand still long enough—you practically disappear already.
+
+---
+Chapter: 1, 2, 3, 4, 5, 6
+Time: 74d
+Likes: 3
+Reposts: 0
+Image: none
+Text: Left my character standing in an empty village map while the rain loop played for four hours. Some days I don't even want to move the cursor, I just want to rot in the chair.
+
+---
+Chapter: 1, 2, 3, 4, 5, 6
+Time: 92d
+Likes: 1
+Reposts: 0
+Image: none
+Text: You ever notice how easy it is to smile at neighbors, check pulses, hand out bandages, and realize nobody would notice for days if you just stopped breathing in your sleep?
+
+---
+Chapter: 1, 2, 3, 4, 5, 6
+Time: 118d
+Likes: 6
+Reposts: 0
+Image: none
+Text: Reinstalled an old MMORPG from middle school just to walk through the starter town. Every guild member on my friends list says "last online 9 years ago." Weird how things die without telling you.
+
+---
+Chapter: 1, 2, 3, 4, 5, 6
+Time: 145d
+Likes: 0
+Reposts: 0
+Image: none
+Text: Found a dead bird outside the clinic stairwell with its wings folded neatly like it fell asleep. Carried it to the bushes just so nobody would step on it. Honestly envied how quiet it looked.
+
+---
+Chapter: 1, 2, 3, 4, 5, 6
+Time: 180d
+Likes: 2
+Reposts: 0
+Image: none
+Text: Kept the spare key to the old storage room in my coat pocket all week without remembering why. Some habits feel like they belong to someone else's hands.
+
+---
+Chapter: 1, 2, 3, 4, 5, 6
+Time: 220d
+Likes: 1
+Reposts: 0
+Image: none
+Text: Can't eat, can't sleep, washed my hands four times tonight and the cold water still feels like something sticking to my skin. Just want everything dark and over with.

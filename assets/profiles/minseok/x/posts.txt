@@ -1,0 +1,124 @@
+# Minseok — X (Twitter) Posts
+# Add new posts separated by ---
+# Drop images in this folder and set Image: filename.jpg (or Image: none)
+
+Chapter: 1, 2, 3, 4
+Time: 1d
+Likes: 88
+Reposts: 6
+Image: none
+Text: Bought warm tea for Kyu and Jihoon so we can all stay home and keep the doors locked together!
+
+---
+Chapter: 3, 4
+Time: 2h
+Likes: 174
+Reposts: 34
+Image: none
+Text: I still can't process that  Minhyung is gone... we walked out of morning lecture together on Friday and he was talking about editing his next YouTube video.
+
+---
+Chapter: 3, 4
+Time: 1h
+Likes: 219
+Reposts: 41
+Image: none
+Text: My hands haven't stopped shaking since the news alert came through. I keep rereading our last texts from yesterday afternoon waiting for him to send one of his stupid memes and tell me this is some sick rumor. How do you just lose someone like that overnight??
+Comments:
+kyu | Kyu | @kyu_gg | 52m | get out of your phone
+
+---
+Chapter: 3, 4
+Time: 45m
+Likes: 248
+Reposts: 53
+Image: none
+Text: I saw his seat empty in our morning study room and actually couldn't breathe. He was supposed to bring his spare mic today so we could finish the group presentation. Why didn't I go with him last night? 
+
+---
+Chapter: 3, 4
+Time: 34m
+Likes: 312
+Reposts: 76
+Image: none
+Text: I'm so fucking angry right now I can't even think straight. All those people packed into Dohyeon's house filming stories and drinking, and someone ends up dead in the woods right behind the yard?? Don't tell me "nobody saw anything." Somebody there knows exactly what happened to him.
+Comments:
+jihoon | Jihoon | @jihoonjjjj | 29m | Minseok please put your phone down for a minute. People are screenshotting everything right now.
+
+---
+Chapter: 3, 4
+Time: 24m
+Likes: 341
+Reposts: 89
+Image: none
+Text: Stop posting fake condolences if you spent all night ignoring him or hiding whatever went down after midnight. I don't care who you're protecting, tell the police what you saw.
+
+---
+Chapter: 4
+Time: 19m
+Likes: 265
+Reposts: 71
+Image: none
+Text: The police lieutenant and his wife were murdered and all the party video drives were smashed?? aaahh this is :c
+
+---
+Chapter: 1, 2, 3, 4, 5, 6
+Time: 3d
+Likes: 9
+Reposts: 1
+Image: none
+Text: THE BAKERY ON SEONGNAM-RO JUST BROUGHT OUT FRESH CREAM BUNS!! I bought extra for Kyu hyung, Jihoon, and Wooje because today deserves a treat!!
+Comments:
+wooje | Wooje | @wooje_z | 3d | Wait save me one!! I'm walking over right now hyung
+kyu | Kyu | @kyu_gg | 3d | Put mine in the fridge before Jihoon eats three of them.
+jihoon | Jihoon | @jihoonjjjj | 3d | too late
+
+---
+Chapter: 1, 2, 3, 4, 5, 6
+Time: 5d
+Likes: 8
+Reposts: 0
+Image: none
+Text: Minhyung let me watch a rough cut of his new short film after morning lecture and I am STILL freaking out over how cool the ending looks!!
+Comments:
+minhyung | Lee Minhyung | @minhyung01 | 5d | Finally someone in this city with real taste.
+
+---
+Chapter: 1, 2, 3, 4, 5, 6
+Time: 7d
+Likes: 7
+Reposts: 0
+Image: none
+Text: The autumn leaves by the campus pond turned bright orange overnight!! Hope everyone has the happiest week ahead, drink warm water!!
+Comments:
+kwanghee | Kwanghee | @kwanghee_live | 7d | bro tweets like a morning weather mascot and somehow it works
+
+---
+Chapter: 1, 2, 3, 4, 5, 6
+Time: 11d
+Likes: 8
+Reposts: 0
+Image: none
+Text: WE JUST HIT A 6-GAME WIN STREAK IN DUO BOT!! Wooje kept flashing under tower and somehow we STILL survived every fight!!
+Comments:
+wooje | Wooje | @wooje_z | 11d | BEST SUPPORT EVER HYUNG!! carry me again tomorrow!!
+
+---
+Chapter: 1, 2, 3, 4, 5, 6
+Time: 16d
+Likes: 7
+Reposts: 0
+Image: none
+Text: Bought the cutest limited-edition skin in the shop and immediately lost three games in a row while showing it off to Jihoon :(
+
+---
+Chapter: 1, 2, 3, 4, 5, 6
+Time: 24d
+Likes: 9
+Reposts: 1
+Image: none
+Text: Who wants to play co-op horror tonight?? I promise I won't scream into the mic this time (I definitely will)!!
+Comments:
+jihoon | Jihoon | @jihoonjjjj | 24d | you yelled at the main menu screen last time
+
+

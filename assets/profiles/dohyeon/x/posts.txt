@@ -1,0 +1,69 @@
+# Dohyeon — X (Twitter) Posts
+# Add new posts separated by ---
+# Drop images in this folder and set Image: filename.jpg (or Image: none)
+
+Chapter: 1, 2, 3, 4
+Time: 1d
+Likes: 642
+Reposts: 41
+Image: none
+Text: Text me for the address and name. 
+Comments:
+ghost | nari | @nari_01 | 23h | already texted you an hour ago ♡
+ghost | sora | @sora_vip | 22h | check your kakaotalk before I show up anyway
+ghost | hyeon | @hyeon_b | 20h | bringing two friends from economics, cool?
+
+---
+Chapter: 2, 3, 4
+Badge: HOST
+Community: university
+Time: 19h
+Likes: 984
+Reposts: 89
+Image: none
+Text: Still hosting at my place tonight starting at 7 PM. 
+Comments:
+kwanghee | Kwanghee | @kwanghee_live | 18h | aaaaaaaaaaaa yeesss
+siwoo | Siwoo | @sihaos | 17h | Leave the side gate unlocked for us.
+ghost | chloe | @chloe_seoul | 16h | save me a drink by the pool terrace ;)
+
+---
+Chapter: 4
+Time: 31m
+Likes: 1290
+Reposts: 214
+Image: none
+Text: Don't put whatever happened at his house or in the woods behind my fence on me.
+Comments:
+ghost | taeho | @taeho_k | 24m | bro everyone from campus was at your place, cops are calling everybody in
+ghost | miyeon | @miyeon_l | 18m | are you okay?? nobody actually blames you, call me later
+ghost | lina | @lina_seoul | 11m | people on this app will blame anyone just for drama, ignore them ♡
+
+---
+Chapter: 1, 2, 3, 4, 5, 6
+Time: 3d
+Likes: 9
+Reposts: 1
+Image: none
+Text: Half the people smiling in my driveway every weekend would vanish the second my last name stopped paying for drinks. Keep your circle tiny.
+Comments:
+wangho | Wangho | @wangho_98 | 3d | Stop overthinking everything at midnight.
+kwanghee | Kwanghee | @kwanghee_live | 3d | hey I'm always here for the company AND the top-shelf whiskey bro
+
+---
+Chapter: 1, 2, 3, 4, 5, 6
+Time: 6d
+Likes: 8
+Reposts: 0
+Image: none
+Text:  Don't mistake me being generous for me trusting you.
+
+---
+Chapter: 1, 2, 3, 4, 5, 6
+Time: 9d
+Likes: 7
+Reposts: 0
+Image: none
+Text: Some days I feel fine and some days every single text on my screen looks fake. Locking the villa gate early tonight.
+
+

@@ -1,0 +1,161 @@
+# Suhwan — X (Twitter) Posts
+# Add new posts separated by ---
+# Drop images in this folder and set Image: filename.jpg (or Image: none)
+
+Chapter: 1, 2, 3
+Time: 6h
+Likes: 51
+Reposts: 3
+Image: none
+Text: Nobody is allowed near the porch today. 
+
+---
+
+Chapter: 4, 5, 6
+Time: 22m
+Likes: 62
+Reposts: 9
+Image: none
+Text: The police chief who questioned everyone yesterday is gone too... 
+
+---
+
+Chapter: 1, 2, 3, 4, 5, 6
+Time: 3d
+Likes: 6
+Reposts: 0
+Image: none
+Text: finished reading by the window before anyone else woke up. quieter that way.
+Comments:
+jaehyuk | Jaehyuk | @lhj89786 | 3d | I left warm barley tea on the kitchen table before my morning shift.
+jihoon | Jihoon | @jihoonjjjj | 3d | must be nice actually sleeping before sunrise
+
+---
+
+Chapter: 1, 2, 3, 4, 5, 6
+Time: 6d
+Likes: 5
+Reposts: 0
+Image: none
+Text: walked the long route home through the back street just to avoid running into people from lecture.
+Comments:
+minseok | Minseok | @minseok_keria | 6d | Suhwan!! We wanted to invite you for tteokbokki after class next time tho!!
+
+---
+
+Chapter: 1, 2, 3, 4, 5, 6
+Time: 9d
+Likes: 4
+Reposts: 0
+Image: none
+Text: rain.
+
+---
+
+Chapter: 1, 2, 3, 4, 5, 6
+Time: 295d
+Likes: 3
+Reposts: 0
+Image: none
+Text: queued support twice, lost both in 18 minutes. logging off.
+
+---
+
+Chapter: 1, 2, 3, 4, 5, 6
+Time: 302d
+Likes: 5
+Reposts: 0
+Image: none
+Text: bot lane builds zero armor against full ad comps and still pings me. ok.
+Comments:
+jihoon | Jihoon | @jihoonjjjj | 302d | just lock carry next time and steal their farm
+
+---
+
+Chapter: 1, 2, 3, 4, 5, 6
+Time: 308d
+Likes: 4
+Reposts: 0
+Image: none
+Text: finally cleared the raid boss on solo queue without anyone typing in all chat. rare peaceful night.
+
+---
+
+Chapter: 1, 2, 3, 4, 5, 6
+Time: 314d
+Likes: 6
+Reposts: 0
+Image: none
+Text: 3 AM aram until the server lags out.
+Comments:
+minseok | Minseok | @minseok_keria | 314d | WAIT INVITE ME NEXT ROUND SUHWAN!!
+
+---
+
+Chapter: 1, 2, 3, 4, 5, 6
+Time: 318d
+Likes: 2
+Reposts: 0
+Image: none
+Text: patch 14.3 ruined my main's scaling. switching back to single-player rpgs for a week.
+
+---
+
+Chapter: 1, 2, 3, 4, 5, 6
+Time: 320d
+Likes: 7
+Reposts: 1
+Image: none
+Text: just found out I was registered way later because my grandma LOST my birth certificate??? no bro how does that even happen
+Comments:
+jihoon | Jihoon | @jihoonjjjj | 320d | how do you even lose a whole birth certificate lmao
+
+---
+
+Chapter: 1, 2, 3, 4, 5, 6
+Time: 323d
+Likes: 4
+Reposts: 0
+Image: none
+Text: 45-minute ranked game wasted because our mid went afk after dying once at level 3.
+
+---
+
+Chapter: 1, 2, 3, 4, 5, 6
+Time: 328d
+Likes: 5
+Reposts: 0
+Image: none
+Text: finished the entire stealth mission without alerting a single guard. patience works better than rushing.
+Comments:
+wooje | Wooje | @wooje_z | 328d | teach me how you don't accidentally hit sprint every two seconds lol
+
+---
+
+Chapter: 1, 2, 3, 4, 5, 6
+Time: 334d
+Likes: 3
+Reposts: 0
+Image: none
+Text: low ping at 2 AM hits different. nobody else awake to steal bandwidth.
+
+---
+
+Chapter: 1, 2, 3, 4, 5, 6
+Time: 341d
+Likes: 4
+Reposts: 0
+Image: none
+Text: promo series 2-2. if we lose this next draft I'm uninstalling for the semester.
+
+---
+
+Chapter: 1, 2, 3, 4, 5, 6
+Time: 348d
+Likes: 2
+Reposts: 0
+Image: none
+Text: new headset arrived. at least now I can hear footsteps before getting flanked.
+
+
+
