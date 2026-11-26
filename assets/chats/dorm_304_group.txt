@@ -1,0 +1,10 @@
+id: republica
+chapter: 1, 2, 3
+order: 3
+name: Dorm 304 (Group)
+subtitle: Lee Sanghyeok, Hyunjun, Moon, Lee Minhyung
+number: +82 10-3304-0000
+avatar: dorm304
+unread: 0
+
+# Adicione mensagens abaixo separadas por "---" sempre que quiser popular o grupo da república.
