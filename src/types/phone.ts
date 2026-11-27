@@ -14,7 +14,8 @@ export type AppId =
   | 'safari'
   | 'whatsapp'
   | 'dossiers'
-  | 'recorder';
+  | 'recorder'
+  | 'narrations';
 
 export type LanguageMode = 'en' | 'pt';
 
@@ -220,6 +221,7 @@ export interface CharacterAccount {
   bio: string;
   followers: string;
   following: string;
+  verified?: boolean;
   avatarPalette: [string, string];
   avatarUrl?: string;
 }
@@ -363,4 +365,21 @@ export interface VoiceRecordingItem {
   date: string;
   durationSeconds: number;
   lines: VoiceRecordingLine[];
+}
+
+export interface BlackScreenSubtitleBeat {
+  id: string;
+  kind: 'narration' | 'dialogue';
+  speaker?: string;
+  text: string;
+}
+
+export interface NarrationMemoItem {
+  id: string;
+  chapter: number;
+  title: string;
+  location: string;
+  dateTime: string;
+  summary: string;
+  beats: BlackScreenSubtitleBeat[];
 }

@@ -15,6 +15,7 @@ import {
   LanguageMode,
   MailItem,
   MailScriptedCompose,
+  NarrationMemoItem,
   NoteItem,
   PhotoItem,
   PushNotification,
@@ -28,29 +29,50 @@ import {
   WhatsAppMessage,
 } from './types/phone';
 import {
+  CH4_NEW_OFFICER_MAIL,
   CH5_BISTRO_RECORDING_SCRIPT,
   CH5_INSPECTOR_CALL_SCRIPT,
+  CH5_INSPECTOR_WANGHO_MAIL,
   CH5_JIHOON_DINNER_STORY,
   CH5_JOURNAL_SCRIPT,
   CH6_BABY_CASE_SAFARI_ADDENDUM,
   CH6_BABY_CASE_WANGHO_ADDENDUM,
   CH6_HYUNJUN_MINSEOK_ADDRESS_SCRIPT,
   CH6_INSPECTOR_BROTHER_MAIL_SCRIPT,
+  CH6_INSPECTOR_KANG_REPLY_MAIL,
   CH6_JOURNAL_AFTER_KANG_HYUNJUN_ADDENDUM,
   CH6_JOURNAL_AFTER_KYU_ADDENDUM,
   CH6_JOURNAL_AFTER_SAFARI_ADDENDUM,
   CH6_JOURNAL_AFTER_WANGHO_ADDENDUM,
   CH6_JOURNAL_AFTER_WANGHO_NIGHT_ADDENDUM,
+  CH6_KYU_DOORSTEP_NARRATION_MEMO,
   CH6_KYU_DOORSTEP_SUBTITLES,
   CH6_MINSEOK_IG_DM_INTRO_SCRIPT,
   CH6_NOTE_AFTER_KANG_HYUNJUN_ADDENDUM,
+  CH6_SIWOO_GAS_STORY,
   CH6_WANGHO_NIGHT_SCRIPT,
+  CH7_HOSPITAL_NARRATION_MEMO,
+  CH7_HOSPITAL_POCKET_NOTE,
+  CH7_HOSPITAL_SUBTITLES,
+  CH7_JOURNAL_AFTER_HOSPITAL_ADDENDUM,
+  CH7_JOURNAL_AFTER_KANG_NIGHT_ADDENDUM,
+  CH7_JOURNAL_AFTER_KANG_REPORT_ADDENDUM,
   CH7_JOURNAL_AFTER_MINSEOK_DM_ADDENDUM,
+  CH7_JOURNAL_AFTER_WANGHO_NIGHT_ADDENDUM,
+  CH7_JOURNAL_AFTER_WANGHO_URGENT_ADDENDUM,
   CH7_JOURNAL_ENTRY,
+  CH7_KANG_CLASS_CHECK_MAIL,
+  CH7_KANG_MINSEOK_AUDIO_MAIL,
+  CH7_KANG_NIGHT_SUMMONS_MAIL,
+  CH7_KANG_REPORT_MAIL_SCRIPT,
   CH7_MINSEOK_IG_DM_OPENING,
   CH7_MINSEOK_IG_DM_SCRIPT,
   CH7_MINSEOK_STATEMENT_RECORDING,
   CH7_SANGHYEOK_CLASS_REPLY_SCRIPT,
+  CH7_WANGHO_NIGHT_OPENING,
+  CH7_WANGHO_NIGHT_SCRIPT,
+  CH7_WANGHO_URGENT_OPENING,
+  CH7_WANGHO_URGENT_SCRIPT,
   CHAPTERS,
   CHARACTER_ACCOUNTS,
   getCallLogsForChapter,
@@ -86,6 +108,7 @@ import { SpotlightSearch } from './components/SpotlightSearch';
 import { ControlCenter } from './components/ControlCenter';
 import { WhatsAppApp } from './components/apps/WhatsAppApp';
 import { DossiersApp } from './components/apps/DossiersApp';
+import { NarrationsApp } from './components/apps/NarrationsApp';
 import { VoiceMemosApp } from './components/apps/VoiceMemosApp';
 import {
   CalendarApp,
@@ -263,27 +286,6 @@ const CH4_UNKNOWN_NUMBER_NOTIFICATION: PushNotification = {
   targetChatId: 'unknown',
 };
 
-const CH4_NEW_OFFICER_MAIL: MailItem = {
-  id: 'ch4-new-officer-mail',
-  from: 'Inspector Kang Minhyeok · GGPD',
-  email: 'kang.minhyeok@ggpd.gov.kr',
-  subject: 'Case Handover: Gyeong-gwan Task Force Reassignment',
-  preview:
-    'I have been assigned to take over the AllStar, Minhyung, and Chief Lieutenant homicides effective immediately.',
-  body: `Officer Lee Sanghyeok,
-
-Following the passing of the Chief Lieutenant, Seoul Metropolitan Homicide & Internal Affairs have temporarily placed me in charge of the Gyeong-gwan task force.
-
-I reviewed your undercover placement inside the university and the interrogation files recovered before the station blackout. Because the precinct network may have been compromised, I am avoiding WhatsApp and reaching out strictly through encrypted mail.
-
-Do NOT share your findings with anyone else. Report to this address only when you have verified concrete evidence.
-
-Inspector Kang Minhyeok
-Special Investigation Unit · Gyeong-gwan`,
-  time: '14:16',
-  unread: true,
-};
-
 const CH4_NEW_OFFICER_MAIL_NOTIFICATION: PushNotification = {
   id: 'notif-ch4-new-officer-mail',
   app: 'mail',
@@ -292,27 +294,6 @@ const CH4_NEW_OFFICER_MAIL_NOTIFICATION: PushNotification = {
   body: 'I have been assigned to take over the case effective immediately. Read encrypted instructions.',
   time: '14:16',
   targetApp: 'mail',
-};
-
-const CH5_INSPECTOR_WANGHO_MAIL: MailItem = {
-  id: 'ch5-wangho-mail',
-  from: 'Inspector Kang Minhyeok · GGPD',
-  email: 'kang.minhyeok@ggpd.gov.kr',
-  subject: 'Protected Contact: Han Wangho',
-  preview:
-    'If an unknown number reached out mentioning my name, that is almost certainly my protégé Han Wangho.',
-  body: `Officer Lee Sanghyeok,
-
-You were likely just contacted by an unverified number asking to speak privately. Before you assume it is a trap, understand who is on the other end.
-
-That message almost certainly came from my protégé, Han Wangho. Wangho survived the 2008 home invasion that claimed his family and still has a sharp instinct for who is hiding behind murders.
-
-He can be a decisive asset to your investigation, provided you keep any meeting strictly in a safe, crowded public space and never expose your cover.
-
-Inspector Kang Minhyeok
-Special Investigation Unit · Gyeong-gwan`,
-  time: '16:40',
-  unread: true,
 };
 
 const CH5_INSPECTOR_WANGHO_MAIL_NOTIFICATION: PushNotification = {
@@ -374,27 +355,6 @@ const CH6_WANGHO_GEUMJAE_NOTIFICATION: PushNotification = {
   targetChatId: 'unknown',
 };
 
-const CH6_INSPECTOR_KANG_REPLY_MAIL: MailItem = {
-  id: 'ch6-kang-reply-mail',
-  from: 'Inspector Kang Minhyeok · GGPD',
-  email: 'kang.minhyeok@ggpd.gov.kr',
-  subject: "Re: Confidential: Secret Records on Wangho's Lost Brother",
-  preview:
-    "I checked with colleagues and sealed files—there is nothing beyond what's published. About the woman who came in yesterday...",
-  body: `Officer Lee Sanghyeok,
-
-I checked our sealed archives and asked colleagues who worked the station back then. Neither I nor anyone else here has any confidential information on Han Wangho's lost brother beyond what has already been published.
-
-As for the woman who came into the precinct trying to file a restraining order against Wangho—she stated that he has been following her family around, repeatedly asking for a DNA test and trying to convince them of his theory.
-
-Keep him away from them before she gets that order granted. Remember that our absolute priority right now is identifying the killer before another victim turns up. Stay focused on the dorm.
-
-Inspector Kang Minhyeok
-Special Investigation Unit · Gyeong-gwan`,
-  time: '15:10',
-  unread: true,
-};
-
 const CH6_INSPECTOR_KANG_REPLY_NOTIFICATION: PushNotification = {
   id: 'notif-ch6-kang-reply',
   app: 'mail',
@@ -403,28 +363,6 @@ const CH6_INSPECTOR_KANG_REPLY_NOTIFICATION: PushNotification = {
   body: "No confidential info beyond what's published. That woman was filing a restraining order because Wangho kept following her family asking for a DNA test.",
   time: '15:10',
   targetApp: 'mail',
-};
-
-const CH7_KANG_CLASS_CHECK_MAIL: MailItem = {
-  id: 'ch7-kang-class-check-mail',
-  from: 'Inspector Kang Minhyeok · GGPD',
-  email: 'kang.minhyeok@ggpd.gov.kr',
-  subject: 'Urgent — Are you in class right now?',
-  preview:
-    'Are you in class right now?',
-  body: `Officer Lee Sanghyeok,
-
-Are you in class right now? If you are, I need your attention right away.
-
-Ryu Minseok just walked into the precinct on foot in rough shape after wandering through the woods since Sunday night. You need to hear his statement before anyone else gets wind of it.
-
-Reply as soon as you're ready, and I'll send the voice file straight over.
-
-Inspector Kang Minhyeok
-Special Investigation Unit · Gyeong-gwan`,
-  time: '10:00',
-  unread: true,
-  quickReplyLabel: 'Reply',
 };
 
 const CH7_KANG_CLASS_CHECK_NOTIFICATION: PushNotification = {
@@ -436,26 +374,6 @@ const CH7_KANG_CLASS_CHECK_NOTIFICATION: PushNotification = {
   time: '10:00',
   urgent: true,
   targetApp: 'mail',
-};
-
-const CH7_KANG_MINSEOK_AUDIO_MAIL: MailItem = {
-  id: 'ch7-kang-minseok-audio-mail',
-  from: 'Inspector Kang Minhyeok · GGPD',
-  email: 'kang.minhyeok@ggpd.gov.kr',
-  subject: "Voice File: Ryu Minseok's Official Statement",
-  preview:
-    'Attached: Ryu Minseok — Precinct Statement. Listen privately right away. Do not let anyone near your screen.',
-  body: `Officer Lee Sanghyeok,
-
-Good. Attached below is the raw voice recording from Ryu Minseok's statement here at the station a few minutes ago.
-
-He's exhausted, bruised, and badly shaken, so listen carefully from start to finish. Based on what he told us, it looks like we lost another victim on Sunday night.
-
-Inspector Kang Minhyeok
-Special Investigation Unit · Gyeong-gwan`,
-  time: '10:02',
-  unread: true,
-  audioAttachment: CH7_MINSEOK_STATEMENT_RECORDING,
 };
 
 const CH7_KANG_MINSEOK_AUDIO_NOTIFICATION: PushNotification = {
@@ -477,6 +395,38 @@ const CH7_HYUNJUN_LUNCH_NOTIFICATION: PushNotification = {
   time: '10:07',
   targetApp: 'whatsapp',
   targetChatId: 'hyunjun',
+};
+
+const CH7_WANGHO_URGENT_NOTIFICATION: PushNotification = {
+  id: 'notif-ch7-wangho-urgent',
+  app: 'whatsapp',
+  title: 'Han Wangho',
+  body: 'Geumjae just showed up here at my house. He agreed to take the DNA test, but it has to be kept hidden from his mother.',
+  time: '16:14',
+  urgent: true,
+  targetApp: 'whatsapp',
+  targetChatId: 'unknown',
+};
+
+const CH7_WANGHO_NIGHT_NOTIFICATION: PushNotification = {
+  id: 'notif-ch7-wangho-night',
+  app: 'whatsapp',
+  title: 'Han Wangho',
+  body: 'Made it back safely, hyung. Just wanted to thank you again for coming down to the hospital and waiting there with me.',
+  time: '19:45',
+  targetApp: 'whatsapp',
+  targetChatId: 'unknown',
+};
+
+const CH7_KANG_NIGHT_SUMMONS_NOTIFICATION: PushNotification = {
+  id: 'notif-ch7-kang-night-summons',
+  app: 'mail',
+  title: 'Mail · Inspector Kang Minhyeok',
+  subtitle: 'CONFIDENTIAL — Precinct Meet Tonight',
+  body: "We pulled the McDonald's & nearby CCTV—suspect movement caught. An escort will pick you up tonight.",
+  time: '19:56',
+  urgent: true,
+  targetApp: 'mail',
 };
 
 const INITIAL_SAFARI_TABS: SafariTab[] = [
@@ -654,6 +604,7 @@ export default function App() {
 
   // Chapter 3 & Death-State Tracking
   const [deadCharacters, setDeadCharacters] = useState<string[]>([]);
+  const [missingCharacters, setMissingCharacters] = useState<string[]>([]);
   const [activeTriggers, setActiveTriggers] = useState<string[]>([]);
   const [dossiersUnlocked, setDossiersUnlocked] = useState(false);
   const [ch3NewsPopupOpen, setCh3NewsPopupOpen] = useState(false);
@@ -780,17 +731,48 @@ export default function App() {
   );
   const [recorderAutoPlayInitial, setRecorderAutoPlayInitial] = useState(false);
   const [recorderSavedNoticeId, setRecorderSavedNoticeId] = useState<string | null>(null);
+  const [ch6ViewedSiwooStory, setCh6ViewedSiwooStory] = useState(false);
   const [ch7HyunjunLunchDispatched, setCh7HyunjunLunchDispatched] = useState(false);
+  const [ch7AfterHyunjunThoughtOpen, setCh7AfterHyunjunThoughtOpen] = useState(false);
   const [ch7CheckedKyuX, setCh7CheckedKyuX] = useState(false);
-  const [ch7CheckedSiwooX, setCh7CheckedSiwooX] = useState(false);
   const [ch7CheckedJihoonX, setCh7CheckedJihoonX] = useState(false);
-  const ch7CheckedX = ch7CheckedKyuX && ch7CheckedSiwooX && ch7CheckedJihoonX;
+  const [ch7ViewedJihoonStory, setCh7ViewedJihoonStory] = useState(false);
+  const [ch7ViewedSiwooStory, setCh7ViewedSiwooStory] = useState(false);
+  const ch7CheckedX =
+    ch7CheckedKyuX &&
+    ch7CheckedJihoonX &&
+    ch7ViewedJihoonStory &&
+    ch7ViewedSiwooStory;
   const [ch7MinseokDmFadeTransition, setCh7MinseokDmFadeTransition] = useState(false);
   const [ch7MinseokDmDispatched, setCh7MinseokDmDispatched] = useState(false);
+  const [ch7KangReportThoughtOpen, setCh7KangReportThoughtOpen] = useState(false);
+  const [ch7KangReportMailPending, setCh7KangReportMailPending] = useState(false);
+  const [ch7KangReportMailSent, setCh7KangReportMailSent] = useState(false);
+  const [ch7WanghoUrgentDispatched, setCh7WanghoUrgentDispatched] = useState(false);
+  const [ch7HospitalScenePhase, setCh7HospitalScenePhase] = useState<
+    'intro' | 'subtitles' | null
+  >(null);
+  const [ch7HospitalSceneStep, setCh7HospitalSceneStep] = useState(0);
+  const [ch7HospitalSceneCompleted, setCh7HospitalSceneCompleted] = useState(false);
+  const [ch7HomeFadeTransition, setCh7HomeFadeTransition] = useState(false);
+  const [ch7WanghoNightDispatched, setCh7WanghoNightDispatched] = useState(false);
+  const [ch7WoojeThoughtOpen, setCh7WoojeThoughtOpen] = useState(false);
+  const [ch7WoojeThoughtDone, setCh7WoojeThoughtDone] = useState(false);
+  const [ch7KangNightMailDispatched, setCh7KangNightMailDispatched] = useState(false);
+  const [ch7KangNightMailRead, setCh7KangNightMailRead] = useState(false);
+  const [ch7EndOverlayOpen, setCh7EndOverlayOpen] = useState(false);
   const ch7ClassMailTriggeredRef = useRef(false);
   const ch7AudioMailTriggeredRef = useRef(false);
   const ch7HyunjunLunchTriggeredRef = useRef(false);
+  const ch7AfterHyunjunThoughtShownRef = useRef(false);
   const ch7MinseokDmFadeTriggeredRef = useRef(false);
+  const ch7KangReportThoughtShownRef = useRef(false);
+  const ch7WanghoUrgentTriggeredRef = useRef(false);
+  const ch7HospitalSceneTriggeredRef = useRef(false);
+  const ch7HomeFadeTriggeredRef = useRef(false);
+  const ch7WoojeThoughtShownRef = useRef(false);
+  const ch7KangNightMailTriggeredRef = useRef(false);
+  const ch7EndTriggeredRef = useRef(false);
 
   const activeIgDmAccountIdRef = useRef<string | null>(null);
   activeIgDmAccountIdRef.current = activeIgDmAccountId;
@@ -864,9 +846,10 @@ export default function App() {
       getDossiersForState(
         selectedChapter ?? 1,
         deadCharacters,
-        activeTriggers
+        activeTriggers,
+        missingCharacters
       ),
-    [selectedChapter, deadCharacters, activeTriggers]
+    [selectedChapter, deadCharacters, activeTriggers, missingCharacters]
   );
 
   // Refresh dynamic chapter & death-state notes whenever conditional state changes (keeping user edits)
@@ -3464,7 +3447,7 @@ export default function App() {
     if (recordingId !== CH7_MINSEOK_STATEMENT_RECORDING.id) return;
     setCh7MinseokStatementHeard(true);
     advancePhoneTime('10:05');
-    setDeadCharacters((prev) =>
+    setMissingCharacters((prev) =>
       prev.includes('kwanghee') ? prev : [...prev, 'kwanghee']
     );
     setActiveTriggers((prev) =>
@@ -3634,7 +3617,42 @@ export default function App() {
         (ch7HyunjunChat.scriptIndex ?? 0) >= ch7HyunjunChat.script.length)
   );
 
-  // Chapter 7 (16:00): After Hyunjun's lunch exchange & checking Kyu/Siwoo/Jihoon on X,
+  // Chapter 7: After Hyunjun's lunch message concludes, prompt Sanghyeok's thought
+  // about checking what Kyu and Jihoon were doing on X and Instagram
+  useEffect(() => {
+    if (
+      selectedChapter !== 7 ||
+      !ch7HyunjunLunchCompleted ||
+      isLocked ||
+      searchOpen ||
+      controlCenterOpen ||
+      chapterTransition ||
+      activeCall ||
+      ch7AfterHyunjunThoughtShownRef.current
+    ) {
+      return;
+    }
+
+    const delayMs = activeApp === 'whatsapp' ? 1800 : 550;
+    const timer = setTimeout(() => {
+      if (ch7AfterHyunjunThoughtShownRef.current) return;
+      ch7AfterHyunjunThoughtShownRef.current = true;
+      setCh7AfterHyunjunThoughtOpen(true);
+    }, delayMs);
+
+    return () => clearTimeout(timer);
+  }, [
+    selectedChapter,
+    ch7HyunjunLunchCompleted,
+    activeApp,
+    isLocked,
+    searchOpen,
+    controlCenterOpen,
+    chapterTransition,
+    activeCall,
+  ]);
+
+  // Chapter 7 (16:00): After Hyunjun's lunch exchange & checking Kyu/Jihoon on X + IG stories,
   // wait until user returns to the Home Screen, then fade to black -> 16:00 -> Minseok finally replies on IG DM
   useEffect(() => {
     if (
@@ -3760,6 +3778,562 @@ export default function App() {
       );
     }
   }, [selectedChapter, ch7MinseokDmCompleted]);
+
+  // Chapter 7: After talking with Minseok and returning to Home Screen,
+  // show Sanghyeok's thought popup about reporting back to Inspector Kang via email
+  useEffect(() => {
+    if (
+      selectedChapter !== 7 ||
+      !ch7MinseokDmCompleted ||
+      ch7KangReportMailSent ||
+      activeApp !== null ||
+      isLocked ||
+      searchOpen ||
+      controlCenterOpen ||
+      chapterTransition ||
+      ch7MinseokDmFadeTransition ||
+      activeCall ||
+      ch7KangReportThoughtShownRef.current
+    ) {
+      return;
+    }
+
+    const timer = setTimeout(() => {
+      if (ch7KangReportThoughtShownRef.current) return;
+      ch7KangReportThoughtShownRef.current = true;
+      setCh7KangReportMailPending(true);
+      setCh7KangReportThoughtOpen(true);
+    }, 650);
+
+    return () => clearTimeout(timer);
+  }, [
+    selectedChapter,
+    ch7MinseokDmCompleted,
+    ch7KangReportMailSent,
+    activeApp,
+    isLocked,
+    searchOpen,
+    controlCenterOpen,
+    chapterTransition,
+    ch7MinseokDmFadeTransition,
+    activeCall,
+  ]);
+
+  const handleCompleteCh7KangReportMail = (compose: MailScriptedCompose) => {
+    if (selectedChapter !== 7 || ch7KangReportMailSent) return;
+    setCh7KangReportMailPending(false);
+    setCh7KangReportMailSent(true);
+    advancePhoneTime(compose.time || '16:12');
+    setMails((prev) => [
+      {
+        id: compose.id,
+        from: 'To: Inspector Kang Minhyeok · GGPD',
+        email: compose.to,
+        subject: compose.subject,
+        preview: compose.body.slice(0, 72),
+        body: compose.body,
+        time: compose.time || '16:12',
+        unread: false,
+      },
+      ...prev.filter((m) => m.id !== compose.id),
+    ]);
+  };
+
+  useEffect(() => {
+    if (selectedChapter === 7 && ch7KangReportMailSent) {
+      setJournalEntries((prev) =>
+        prev.map((entry) =>
+          entry.id === 'j7' &&
+          !entry.body.includes(CH7_JOURNAL_AFTER_KANG_REPORT_ADDENDUM)
+            ? {
+                ...entry,
+                body: `${entry.body}\n\n${CH7_JOURNAL_AFTER_KANG_REPORT_ADDENDUM}`,
+              }
+            : entry
+        )
+      );
+    }
+  }, [selectedChapter, ch7KangReportMailSent]);
+
+  // Chapter 7 (16:14): After sending Inspector Kang the report email, Wangho urgently messages Sanghyeok
+  // saying Geumjae came to his house and agreed to take the DNA test in secret from his mother
+  useEffect(() => {
+    if (
+      selectedChapter !== 7 ||
+      !ch7KangReportMailSent ||
+      ch7WanghoUrgentDispatched ||
+      ch7WanghoUrgentTriggeredRef.current
+    ) {
+      return;
+    }
+
+    ch7WanghoUrgentTriggeredRef.current = true;
+    const timer = setTimeout(() => {
+      advancePhoneTime('16:14');
+      const wanghoAvatar = CHARACTER_ACCOUNTS.find((a) => a.id === 'wangho')?.avatarUrl;
+      const isViewingWangho =
+        activeAppRef.current === 'whatsapp' &&
+        activeChatIdRef.current === 'unknown';
+
+      setChats((prev) => {
+        const existing = prev.find((c) => c.id === 'unknown');
+        if (!existing) {
+          return [
+            {
+              id: 'unknown',
+              name: 'Han Wangho',
+              subtitle: 'Verified Contact · Protected Ally',
+              number: '+82 10-0000-0404',
+              avatarUrl: wanghoAvatar,
+              lastTime: '16:14',
+              unread: isViewingWangho ? 0 : CH7_WANGHO_URGENT_OPENING.length,
+              messages: CH7_WANGHO_URGENT_OPENING,
+              script: CH7_WANGHO_URGENT_SCRIPT,
+              scriptIndex: 0,
+            },
+            ...prev,
+          ];
+        }
+        const existingIds = new Set(existing.messages.map((m) => m.id));
+        const appended = CH7_WANGHO_URGENT_OPENING.filter(
+          (m) => !existingIds.has(m.id)
+        );
+        const updated: WhatsAppChat = {
+          ...existing,
+          name: 'Han Wangho',
+          subtitle: 'Verified Contact · Protected Ally',
+          avatarUrl: wanghoAvatar ?? existing.avatarUrl,
+          lastTime: '16:14',
+          unread: isViewingWangho
+            ? 0
+            : existing.unread + (appended.length || CH7_WANGHO_URGENT_OPENING.length),
+          isTyping: false,
+          messages: [...existing.messages, ...appended],
+          script: CH7_WANGHO_URGENT_SCRIPT,
+          scriptIndex: 0,
+        };
+        return [updated, ...prev.filter((c) => c.id !== 'unknown')];
+      });
+
+      setLockNotifications((prev) =>
+        prev.some((n) => n.id === CH7_WANGHO_URGENT_NOTIFICATION.id)
+          ? prev
+          : [CH7_WANGHO_URGENT_NOTIFICATION, ...prev]
+      );
+      setBannerNotifications((prev) =>
+        prev.some((n) => n.id === CH7_WANGHO_URGENT_NOTIFICATION.id)
+          ? prev
+          : [CH7_WANGHO_URGENT_NOTIFICATION, ...prev].slice(0, 2)
+      );
+      setCh7WanghoUrgentDispatched(true);
+    }, 1400);
+
+    ch7TimersRef.current.push(timer);
+  }, [selectedChapter, ch7KangReportMailSent, ch7WanghoUrgentDispatched]);
+
+  // Clear Chapter 7 Wangho urgent notification when opening his chat
+  useEffect(() => {
+    if (
+      selectedChapter === 7 &&
+      ch7WanghoUrgentDispatched &&
+      activeApp === 'whatsapp' &&
+      activeChatId === 'unknown'
+    ) {
+      setLockNotifications((prev) =>
+        prev.filter((n) => n.id !== CH7_WANGHO_URGENT_NOTIFICATION.id)
+      );
+      setBannerNotifications((prev) =>
+        prev.filter((n) => n.id !== CH7_WANGHO_URGENT_NOTIFICATION.id)
+      );
+    }
+  }, [selectedChapter, ch7WanghoUrgentDispatched, activeApp, activeChatId]);
+
+  const ch7WanghoUrgentCompleted = Boolean(
+    selectedChapter === 7 &&
+      ch7WanghoUrgentDispatched &&
+      (ch7HospitalSceneCompleted ||
+        ch7WanghoNightDispatched ||
+        (unknownChat &&
+          !unknownChat.isTyping &&
+          (!unknownChat.script ||
+            (unknownChat.scriptIndex ?? 0) >= unknownChat.script.length)))
+  );
+
+  useEffect(() => {
+    if (selectedChapter === 7 && ch7WanghoUrgentCompleted) {
+      setJournalEntries((prev) =>
+        prev.map((entry) =>
+          entry.id === 'j7' &&
+          !entry.body.includes(CH7_JOURNAL_AFTER_WANGHO_URGENT_ADDENDUM)
+            ? {
+                ...entry,
+                body: `${entry.body}\n\n${CH7_JOURNAL_AFTER_WANGHO_URGENT_ADDENDUM}`,
+              }
+            : entry
+        )
+      );
+    }
+  }, [selectedChapter, ch7WanghoUrgentCompleted]);
+
+  // Chapter 7 (19:00): After Wangho's urgent WhatsApp chat finishes, fade to black ->
+  // transition to Gyeong-gwan General Hospital narration (Geumjae's draw, Wooje lurking, Siwoo at ER pharmacy)
+  useEffect(() => {
+    if (
+      selectedChapter !== 7 ||
+      !ch7WanghoUrgentCompleted ||
+      ch7HospitalSceneCompleted ||
+      isLocked ||
+      searchOpen ||
+      controlCenterOpen ||
+      chapterTransition ||
+      ch7MinseokDmFadeTransition ||
+      activeCall ||
+      ch7HospitalSceneTriggeredRef.current
+    ) {
+      return;
+    }
+
+    const waitTimer = setTimeout(() => {
+      if (ch7HospitalSceneTriggeredRef.current) return;
+      ch7HospitalSceneTriggeredRef.current = true;
+      setCh7HospitalScenePhase('intro');
+      setCh7HospitalSceneStep(0);
+
+      const applyTimer = setTimeout(() => {
+        setActiveApp(null);
+        advancePhoneTime('19:00');
+      }, 650);
+
+      const subtitlesTimer = setTimeout(() => {
+        setCh7HospitalScenePhase('subtitles');
+      }, 2400);
+
+      ch7TimersRef.current.push(applyTimer, subtitlesTimer);
+    }, 1800);
+
+    return () => clearTimeout(waitTimer);
+  }, [
+    selectedChapter,
+    ch7WanghoUrgentCompleted,
+    ch7HospitalSceneCompleted,
+    isLocked,
+    searchOpen,
+    controlCenterOpen,
+    chapterTransition,
+    ch7MinseokDmFadeTransition,
+    activeCall,
+  ]);
+
+  useEffect(() => {
+    if (ch7HospitalScenePhase !== 'subtitles') return;
+    if (ch7HospitalSceneStep >= CH7_HOSPITAL_SUBTITLES.length - 1) return;
+
+    const timer = setTimeout(() => {
+      setCh7HospitalSceneStep((prev) =>
+        Math.min(prev + 1, CH7_HOSPITAL_SUBTITLES.length - 1)
+      );
+    }, 6800);
+
+    return () => clearTimeout(timer);
+  }, [ch7HospitalScenePhase, ch7HospitalSceneStep]);
+
+  const handleFinishCh7HospitalScene = () => {
+    setCh7HospitalScenePhase(null);
+    setCh7HospitalSceneCompleted(true);
+    advancePhoneTime('19:10');
+    setActiveTriggers((prev) =>
+      prev.includes('ch7_hospital_scene') ? prev : [...prev, 'ch7_hospital_scene']
+    );
+    setNotes((prev) =>
+      prev.some((n) => n.id === CH7_HOSPITAL_POCKET_NOTE.id)
+        ? prev
+        : [CH7_HOSPITAL_POCKET_NOTE, ...prev]
+    );
+    setJournalEntries((prev) =>
+      prev.map((entry) =>
+        entry.id === 'j7' &&
+        !entry.body.includes(CH7_JOURNAL_AFTER_HOSPITAL_ADDENDUM)
+          ? {
+              ...entry,
+              body: `${entry.body}\n\n${CH7_JOURNAL_AFTER_HOSPITAL_ADDENDUM}`,
+            }
+          : entry
+      )
+    );
+  };
+
+  // Chapter 7 (19:45): After Hospital scene finishes, Sanghyeok returns home to Dorm 304 ->
+  // Wangho sends thank-you & evening messages before going out to game with Wooje
+  useEffect(() => {
+    if (
+      selectedChapter !== 7 ||
+      !ch7HospitalSceneCompleted ||
+      ch7WanghoNightDispatched ||
+      isLocked ||
+      searchOpen ||
+      controlCenterOpen ||
+      chapterTransition ||
+      ch7HospitalScenePhase ||
+      activeCall ||
+      ch7HomeFadeTriggeredRef.current
+    ) {
+      return;
+    }
+
+    const waitTimer = setTimeout(() => {
+      if (ch7HomeFadeTriggeredRef.current) return;
+      ch7HomeFadeTriggeredRef.current = true;
+      setCh7HomeFadeTransition(true);
+
+      const applyTimer = setTimeout(() => {
+        setActiveApp(null);
+        advancePhoneTime('19:45');
+        const wanghoAvatar = CHARACTER_ACCOUNTS.find((a) => a.id === 'wangho')?.avatarUrl;
+        const isViewingWangho =
+          activeAppRef.current === 'whatsapp' &&
+          activeChatIdRef.current === 'unknown';
+
+        setChats((prev) => {
+          const existing = prev.find((c) => c.id === 'unknown');
+          if (!existing) {
+            return [
+              {
+                id: 'unknown',
+                name: 'Han Wangho',
+                subtitle: 'Verified Contact · Protected Ally',
+                number: '+82 10-0000-0404',
+                avatarUrl: wanghoAvatar,
+                lastTime: '19:45',
+                unread: isViewingWangho ? 0 : CH7_WANGHO_NIGHT_OPENING.length,
+                messages: CH7_WANGHO_NIGHT_OPENING,
+                script: CH7_WANGHO_NIGHT_SCRIPT,
+                scriptIndex: 0,
+              },
+              ...prev,
+            ];
+          }
+          const existingIds = new Set(existing.messages.map((m) => m.id));
+          const appended = CH7_WANGHO_NIGHT_OPENING.filter(
+            (m) => !existingIds.has(m.id)
+          );
+          const updated: WhatsAppChat = {
+            ...existing,
+            name: 'Han Wangho',
+            subtitle: 'Verified Contact · Protected Ally',
+            avatarUrl: wanghoAvatar ?? existing.avatarUrl,
+            lastTime: '19:45',
+            unread: isViewingWangho
+              ? 0
+              : existing.unread + (appended.length || CH7_WANGHO_NIGHT_OPENING.length),
+            isTyping: false,
+            messages: [...existing.messages, ...appended],
+            script: CH7_WANGHO_NIGHT_SCRIPT,
+            scriptIndex: 0,
+          };
+          return [updated, ...prev.filter((c) => c.id !== 'unknown')];
+        });
+
+        setLockNotifications((prev) =>
+          prev.some((n) => n.id === CH7_WANGHO_NIGHT_NOTIFICATION.id)
+            ? prev
+            : [CH7_WANGHO_NIGHT_NOTIFICATION, ...prev]
+        );
+        setBannerNotifications((prev) =>
+          prev.some((n) => n.id === CH7_WANGHO_NIGHT_NOTIFICATION.id)
+            ? prev
+            : [CH7_WANGHO_NIGHT_NOTIFICATION, ...prev].slice(0, 2)
+        );
+        setCh7WanghoNightDispatched(true);
+      }, 1700);
+
+      const revealTimer = setTimeout(() => {
+        setCh7HomeFadeTransition(false);
+      }, 2400);
+
+      ch7TimersRef.current.push(applyTimer, revealTimer);
+    }, 1100);
+
+    return () => clearTimeout(waitTimer);
+  }, [
+    selectedChapter,
+    ch7HospitalSceneCompleted,
+    ch7WanghoNightDispatched,
+    isLocked,
+    searchOpen,
+    controlCenterOpen,
+    chapterTransition,
+    ch7HospitalScenePhase,
+    activeCall,
+  ]);
+
+  // Clear Chapter 7 Wangho night notification when opening his chat
+  useEffect(() => {
+    if (
+      selectedChapter === 7 &&
+      ch7WanghoNightDispatched &&
+      activeApp === 'whatsapp' &&
+      activeChatId === 'unknown'
+    ) {
+      setLockNotifications((prev) =>
+        prev.filter((n) => n.id !== CH7_WANGHO_NIGHT_NOTIFICATION.id)
+      );
+      setBannerNotifications((prev) =>
+        prev.filter((n) => n.id !== CH7_WANGHO_NIGHT_NOTIFICATION.id)
+      );
+    }
+  }, [selectedChapter, ch7WanghoNightDispatched, activeApp, activeChatId]);
+
+  const ch7WanghoNightCompleted = Boolean(
+    selectedChapter === 7 &&
+      ch7WanghoNightDispatched &&
+      unknownChat &&
+      !unknownChat.isTyping &&
+      (!unknownChat.script ||
+        (unknownChat.scriptIndex ?? 0) >= unknownChat.script.length)
+  );
+
+  useEffect(() => {
+    if (selectedChapter === 7 && ch7WanghoNightCompleted) {
+      setJournalEntries((prev) =>
+        prev.map((entry) =>
+          entry.id === 'j7' &&
+          !entry.body.includes(CH7_JOURNAL_AFTER_WANGHO_NIGHT_ADDENDUM)
+            ? {
+                ...entry,
+                body: `${entry.body}\n\n${CH7_JOURNAL_AFTER_WANGHO_NIGHT_ADDENDUM}`,
+              }
+            : entry
+        )
+      );
+    }
+  }, [selectedChapter, ch7WanghoNightCompleted]);
+
+  // Chapter 7: Returning to Home Screen after Wangho's night goodbye triggers Sanghyeok's thought popup about Wooje
+  useEffect(() => {
+    if (
+      selectedChapter !== 7 ||
+      !ch7WanghoNightCompleted ||
+      ch7WoojeThoughtDone ||
+      activeApp !== null ||
+      isLocked ||
+      searchOpen ||
+      controlCenterOpen ||
+      chapterTransition ||
+      ch7HomeFadeTransition ||
+      activeCall ||
+      ch7WoojeThoughtShownRef.current
+    ) {
+      return;
+    }
+
+    const timer = setTimeout(() => {
+      if (ch7WoojeThoughtShownRef.current) return;
+      ch7WoojeThoughtShownRef.current = true;
+      setCh7WoojeThoughtOpen(true);
+    }, 700);
+
+    return () => clearTimeout(timer);
+  }, [
+    selectedChapter,
+    ch7WanghoNightCompleted,
+    ch7WoojeThoughtDone,
+    activeApp,
+    isLocked,
+    searchOpen,
+    controlCenterOpen,
+    chapterTransition,
+    ch7HomeFadeTransition,
+    activeCall,
+  ]);
+
+  // Chapter 7 (19:56): After Wooje thought popup, Inspector Kang sends confidential precinct summons email with CCTV news
+  useEffect(() => {
+    if (
+      selectedChapter !== 7 ||
+      !ch7WoojeThoughtDone ||
+      ch7KangNightMailDispatched ||
+      ch7KangNightMailTriggeredRef.current
+    ) {
+      return;
+    }
+
+    ch7KangNightMailTriggeredRef.current = true;
+    const timer = setTimeout(() => {
+      advancePhoneTime('19:56');
+      setMails((prev) => [
+        CH7_KANG_NIGHT_SUMMONS_MAIL,
+        ...prev.filter((m) => m.id !== CH7_KANG_NIGHT_SUMMONS_MAIL.id),
+      ]);
+      setLockNotifications((prev) =>
+        prev.some((n) => n.id === CH7_KANG_NIGHT_SUMMONS_NOTIFICATION.id)
+          ? prev
+          : [CH7_KANG_NIGHT_SUMMONS_NOTIFICATION, ...prev]
+      );
+      setBannerNotifications((prev) =>
+        prev.some((n) => n.id === CH7_KANG_NIGHT_SUMMONS_NOTIFICATION.id)
+          ? prev
+          : [CH7_KANG_NIGHT_SUMMONS_NOTIFICATION, ...prev].slice(0, 2)
+      );
+      setCh7KangNightMailDispatched(true);
+    }, 1600);
+
+    ch7TimersRef.current.push(timer);
+  }, [selectedChapter, ch7WoojeThoughtDone, ch7KangNightMailDispatched]);
+
+  // Chapter 7 Finale: End Chapter 07 after reading Inspector Kang's night summons email & returning to the Home Screen
+  useEffect(() => {
+    if (
+      selectedChapter !== 7 ||
+      !ch7KangNightMailRead ||
+      activeApp !== null ||
+      isLocked ||
+      searchOpen ||
+      controlCenterOpen ||
+      chapterTransition ||
+      ch7HomeFadeTransition ||
+      activeCall ||
+      ch7EndTriggeredRef.current
+    ) {
+      return;
+    }
+
+    const timer = setTimeout(() => {
+      if (ch7EndTriggeredRef.current) return;
+      ch7EndTriggeredRef.current = true;
+      advancePhoneTime('19:58');
+      setChapters((prev) =>
+        prev.map((ch) =>
+          ch.id === 7
+            ? { ...ch, subtitle: 'Tuesday, October 27 · Completed' }
+            : ch
+        )
+      );
+      setCh7EndOverlayOpen(true);
+    }, 900);
+
+    return () => clearTimeout(timer);
+  }, [
+    selectedChapter,
+    ch7KangNightMailRead,
+    activeApp,
+    isLocked,
+    searchOpen,
+    controlCenterOpen,
+    chapterTransition,
+    ch7HomeFadeTransition,
+    activeCall,
+  ]);
+
+  const narrationMemos = useMemo<NarrationMemoItem[]>(() => {
+    const list: NarrationMemoItem[] = [];
+    if (selectedChapter === 7 && ch7HospitalSceneCompleted) {
+      list.push(CH7_HOSPITAL_NARRATION_MEMO);
+    }
+    if ((selectedChapter !== null && selectedChapter >= 7) || ch6KyuDoorstepCompleted) {
+      list.push(CH6_KYU_DOORSTEP_NARRATION_MEMO);
+    }
+    return list;
+  }, [selectedChapter, ch6KyuDoorstepCompleted, ch7HospitalSceneCompleted]);
 
   const minhyungChat = chats.find((c) => c.id === 'minhyung');
   const minhyungScriptRemaining = Boolean(
@@ -4016,13 +4590,38 @@ export default function App() {
           },
           {
             id: 't7-check-x',
-            label: "Check Kyu's, Siwoo's & Jihoon's X pages",
+            label: "Check Kyu's & Jihoon's X pages and Instagram stories (Jihoon & Siwoo)",
             completed: ch7CheckedX,
           },
           {
             id: 't7-minseok-dm',
             label: "Read & reply to Minseok's Instagram DM (16:00)",
             completed: ch7MinseokDmCompleted,
+          },
+          {
+            id: 't7-kang-report-mail',
+            label: 'Email Inspector Kang with social media leads & verification requests',
+            completed: ch7KangReportMailSent,
+          },
+          {
+            id: 't7-wangho-urgent',
+            label: "Answer Han Wangho's urgent message about Geumjae (16:14)",
+            completed: ch7WanghoUrgentCompleted,
+          },
+          {
+            id: 't7-hospital-scene',
+            label: 'Wait with Han Wangho & Geumjae at Gyeong-gwan General Hospital (19:00)',
+            completed: ch7HospitalSceneCompleted,
+          },
+          {
+            id: 't7-wangho-night',
+            label: "Reply to Wangho's messages after returning to Dorm 304 (19:45)",
+            completed: ch7WanghoNightCompleted,
+          },
+          {
+            id: 't7-kang-night-mail',
+            label: "Read Inspector Kang's confidential night summons email (19:56)",
+            completed: ch7KangNightMailRead,
           },
         ];
 
@@ -4413,7 +5012,9 @@ export default function App() {
             (n) =>
               n.id !== CH4_UNKNOWN_NUMBER_NOTIFICATION.id &&
               n.id !== CH5_UNKNOWN_BISTRO_NOTIFICATION.id &&
-              n.id !== CH6_WANGHO_GEUMJAE_NOTIFICATION.id
+              n.id !== CH6_WANGHO_GEUMJAE_NOTIFICATION.id &&
+              n.id !== CH7_WANGHO_URGENT_NOTIFICATION.id &&
+              n.id !== CH7_WANGHO_NIGHT_NOTIFICATION.id
           )
         );
         setBannerNotifications((prev) =>
@@ -4421,7 +5022,9 @@ export default function App() {
             (n) =>
               n.id !== CH4_UNKNOWN_NUMBER_NOTIFICATION.id &&
               n.id !== CH5_UNKNOWN_BISTRO_NOTIFICATION.id &&
-              n.id !== CH6_WANGHO_GEUMJAE_NOTIFICATION.id
+              n.id !== CH6_WANGHO_GEUMJAE_NOTIFICATION.id &&
+              n.id !== CH7_WANGHO_URGENT_NOTIFICATION.id &&
+              n.id !== CH7_WANGHO_NIGHT_NOTIFICATION.id
           )
         );
       }
@@ -4566,7 +5169,9 @@ export default function App() {
             n.id !== CH4_UNKNOWN_NUMBER_NOTIFICATION.id &&
             n.id !== CH5_UNKNOWN_BISTRO_NOTIFICATION.id &&
             n.id !== CH5_WANGHO_WOOJE_NOTIFICATION.id &&
-            n.id !== CH6_WANGHO_GEUMJAE_NOTIFICATION.id
+            n.id !== CH6_WANGHO_GEUMJAE_NOTIFICATION.id &&
+            n.id !== CH7_WANGHO_URGENT_NOTIFICATION.id &&
+            n.id !== CH7_WANGHO_NIGHT_NOTIFICATION.id
         )
       );
       setBannerNotifications((prev) =>
@@ -4575,7 +5180,9 @@ export default function App() {
             n.id !== CH4_UNKNOWN_NUMBER_NOTIFICATION.id &&
             n.id !== CH5_UNKNOWN_BISTRO_NOTIFICATION.id &&
             n.id !== CH5_WANGHO_WOOJE_NOTIFICATION.id &&
-            n.id !== CH6_WANGHO_GEUMJAE_NOTIFICATION.id
+            n.id !== CH6_WANGHO_GEUMJAE_NOTIFICATION.id &&
+            n.id !== CH7_WANGHO_URGENT_NOTIFICATION.id &&
+            n.id !== CH7_WANGHO_NIGHT_NOTIFICATION.id
         )
       );
     }
@@ -4894,8 +5501,8 @@ export default function App() {
     clearCh6KangReplyTimer();
     clearCh7Timers();
     clearDmReplyTimers();
-    setIsLocked(chapterId !== 5 && chapterId !== 6 && chapterId !== 7);
-    setActiveApp(chapterId === 5 ? 'journal' : null);
+    setIsLocked(chapterId !== 5 && chapterId !== 6 && chapterId !== 7 && chapterId !== 8);
+    setActiveApp(chapterId === 5 || chapterId === 8 ? 'journal' : null);
     prevActiveAppRef.current = null;
     setSearchOpen(false);
     setControlCenterOpen(false);
@@ -4927,8 +5534,23 @@ export default function App() {
         ? ['minhyung']
         : [];
     setDeadCharacters(initialDead);
+    setMissingCharacters([]);
     const initialTriggers =
-      chapterId >= 7
+      chapterId >= 8
+        ? [
+            'ch5_wangho_mail',
+            'ch5_bistro_recorded',
+            'ch5_wooje_explained',
+            'ch6_morning_call',
+            'ch6_hyunjun_morning',
+            'ch6_wangho_geumjae',
+            'ch6_missing_baby_archive',
+            'ch6_hyunjun_minseok_address',
+            'ch6_kyu_doorstep',
+            'ch6_wangho_night',
+            'ch7_minseok_statement',
+          ]
+        : chapterId >= 7
         ? [
             'ch5_wangho_mail',
             'ch5_bistro_recorded',
@@ -5059,25 +5681,50 @@ export default function App() {
     setRecorderInitialRecordingId(null);
     setRecorderAutoPlayInitial(false);
     setRecorderSavedNoticeId(null);
+    setCh6ViewedSiwooStory(false);
     setCh7HyunjunLunchDispatched(false);
+    setCh7AfterHyunjunThoughtOpen(false);
     setCh7CheckedKyuX(false);
-    setCh7CheckedSiwooX(false);
     setCh7CheckedJihoonX(false);
+    setCh7ViewedJihoonStory(false);
+    setCh7ViewedSiwooStory(false);
     setCh7MinseokDmFadeTransition(false);
     setCh7MinseokDmDispatched(false);
+    setCh7KangReportThoughtOpen(false);
+    setCh7KangReportMailPending(false);
+    setCh7KangReportMailSent(false);
+    setCh7WanghoUrgentDispatched(false);
+    setCh7HospitalScenePhase(null);
+    setCh7HospitalSceneStep(0);
+    setCh7HospitalSceneCompleted(false);
+    setCh7HomeFadeTransition(false);
+    setCh7WanghoNightDispatched(false);
+    setCh7WoojeThoughtOpen(false);
+    setCh7WoojeThoughtDone(false);
+    setCh7KangNightMailDispatched(false);
+    setCh7KangNightMailRead(false);
+    setCh7EndOverlayOpen(false);
     ch7ClassMailTriggeredRef.current = false;
     ch7AudioMailTriggeredRef.current = false;
     ch7HyunjunLunchTriggeredRef.current = false;
+    ch7AfterHyunjunThoughtShownRef.current = false;
     ch7MinseokDmFadeTriggeredRef.current = false;
+    ch7KangReportThoughtShownRef.current = false;
+    ch7WanghoUrgentTriggeredRef.current = false;
+    ch7HospitalSceneTriggeredRef.current = false;
+    ch7HomeFadeTriggeredRef.current = false;
+    ch7WoojeThoughtShownRef.current = false;
+    ch7KangNightMailTriggeredRef.current = false;
+    ch7EndTriggeredRef.current = false;
     setDirectMessages(
-      chapterId === 7
+      chapterId === 7 || chapterId === 8
         ? [
             {
               id: 'dm-ig-minseok-ch6',
               accountId: 'minseok',
               platform: 'instagram',
               unread: 0,
-              chapters: [6, 7],
+              chapters: [6, 7, 8],
               messages: CH6_MINSEOK_IG_DM_INTRO_SCRIPT.map((step) => ({
                 id: step.id,
                 sender: step.sender,
@@ -5103,6 +5750,8 @@ export default function App() {
         ? '08:15'
         : chapterId === 7
         ? '10:00'
+        : chapterId === 8
+        ? '08:15'
         : '04:00'
     );
     setChats(getChatsForChapter(chapterId));
@@ -5125,6 +5774,13 @@ export default function App() {
           ...INITIAL_MAILS,
         ];
       }
+      if (chapterId === 8) {
+        return [
+          { ...CH7_KANG_NIGHT_SUMMONS_MAIL, unread: false },
+          { ...CH6_INSPECTOR_KANG_REPLY_MAIL, unread: false },
+          ...INITIAL_MAILS,
+        ];
+      }
       return keepUserAdditions
         ? prev.filter(
             (m) =>
@@ -5134,7 +5790,8 @@ export default function App() {
               m.id !== CH6_INSPECTOR_BROTHER_MAIL_SCRIPT.id &&
               m.id !== CH7_KANG_CLASS_CHECK_MAIL.id &&
               m.id !== CH7_SANGHYEOK_CLASS_REPLY_SCRIPT.id &&
-              m.id !== CH7_KANG_MINSEOK_AUDIO_MAIL.id
+              m.id !== CH7_KANG_MINSEOK_AUDIO_MAIL.id &&
+              m.id !== CH7_KANG_REPORT_MAIL_SCRIPT.id
           )
         : INITIAL_MAILS;
     });
@@ -5183,18 +5840,20 @@ export default function App() {
       ]);
       setLockNotifications([CH4_CHIEF_NEWS_NOTIFICATION]);
       setBannerNotifications([CH4_CHIEF_NEWS_NOTIFICATION]);
-    } else if (chapterId === 5 || chapterId === 6 || chapterId === 7) {
+    } else if (chapterId === 5 || chapterId === 6 || chapterId === 7 || chapterId === 8) {
       setPostedNewsIds([
         'allstar-2008',
         'burned-vehicle',
         'minhyung-murder',
         'chief-murder',
+        'twinskulls-influencers-murder',
       ]);
       dispatchedNewsIdsRef.current = new Set([
         'allstar-2008',
         'burned-vehicle',
         'minhyung-murder',
         'chief-murder',
+        'twinskulls-influencers-murder',
       ]);
       setLockNotifications([]);
       setBannerNotifications([]);
@@ -5487,21 +6146,23 @@ export default function App() {
                 }`}
               >
                 {/* Floating < Home Capsule consistent across all open apps */}
-                <button
-                  type="button"
-                  onClick={handleGoHome}
-                  aria-label="Back to Home Screen"
-                  className={`absolute top-[50px] left-3.5 z-30 inline-flex items-center gap-1 rounded-full border px-3 py-1 text-[13px] font-medium backdrop-blur-xl transition-transform active:scale-95 ${
-                    activeApp === 'x' ||
-                    activeApp === 'photos' ||
-                    (activeApp === 'instagram' && !igStoryOpen)
-                      ? 'border-black/[0.06] bg-white/90 text-zinc-900 shadow-[0_2px_10px_rgba(0,0,0,0.08)] hover:bg-white'
-                      : 'border-white/15 bg-white/[0.12] text-white shadow-[0_2px_10px_rgba(0,0,0,0.35)] hover:bg-white/[0.18]'
-                  }`}
-                >
-                  <ChevronLeft className="h-3.5 w-3.5" />
-                  <span>Home</span>
-                </button>
+                {!(activeApp === 'instagram' && igStoryOpen) && (
+                  <button
+                    type="button"
+                    onClick={handleGoHome}
+                    aria-label="Back to Home Screen"
+                    className={`absolute top-[50px] left-3.5 z-30 inline-flex items-center gap-1 rounded-full border px-3 py-1 text-[13px] font-medium backdrop-blur-xl transition-transform active:scale-95 ${
+                      activeApp === 'x' ||
+                      activeApp === 'photos' ||
+                      (activeApp === 'instagram' && !igStoryOpen)
+                        ? 'border-black/[0.06] bg-white/90 text-zinc-900 shadow-[0_2px_10px_rgba(0,0,0,0.08)] hover:bg-white'
+                        : 'border-white/15 bg-white/[0.12] text-white shadow-[0_2px_10px_rgba(0,0,0,0.35)] hover:bg-white/[0.18]'
+                    }`}
+                  >
+                    <ChevronLeft className="h-3.5 w-3.5" />
+                    <span>Home</span>
+                  </button>
+                )}
 
                 <div className="flex-1 overflow-hidden">
                     {activeApp === 'whatsapp' && (
@@ -5591,6 +6252,9 @@ export default function App() {
                         }
                       />
                     )}
+                    {activeApp === 'narrations' && (
+                      <NarrationsApp memos={narrationMemos} />
+                    )}
                     {activeApp === 'photos' && (
                       <PhotosApp
                         photos={photos}
@@ -5620,6 +6284,10 @@ export default function App() {
                               ch7ClassReplyPending &&
                               !ch7ClassReplySent
                             ? CH7_SANGHYEOK_CLASS_REPLY_SCRIPT
+                            : selectedChapter === 7 &&
+                              ch7KangReportMailPending &&
+                              !ch7KangReportMailSent
+                            ? CH7_KANG_REPORT_MAIL_SCRIPT
                             : null
                         }
                         autoStartScripted={
@@ -5630,6 +6298,10 @@ export default function App() {
                           (selectedChapter === 7 &&
                             ch7ClassReplyPending &&
                             !ch7ClassReplySent &&
+                            !chapterTransition) ||
+                          (selectedChapter === 7 &&
+                            ch7KangReportMailPending &&
+                            !ch7KangReportMailSent &&
                             !chapterTransition)
                         }
                         repliedMailIds={
@@ -5644,6 +6316,8 @@ export default function App() {
                         onCompleteScriptedMail={(compose) => {
                           if (compose.id === CH7_SANGHYEOK_CLASS_REPLY_SCRIPT.id) {
                             handleCompleteCh7ClassReply(compose);
+                          } else if (compose.id === CH7_KANG_REPORT_MAIL_SCRIPT.id) {
+                            handleCompleteCh7KangReportMail(compose);
                           } else {
                             handleCompleteCh6InspectorMail(compose);
                           }
@@ -5717,6 +6391,30 @@ export default function App() {
                             setBannerNotifications((prev) =>
                               prev.filter(
                                 (n) => n.id !== CH7_KANG_MINSEOK_AUDIO_NOTIFICATION.id
+                              )
+                            );
+                          }
+                          if (id === CH7_KANG_NIGHT_SUMMONS_MAIL.id) {
+                            setCh7KangNightMailRead(true);
+                            setLockNotifications((prev) =>
+                              prev.filter(
+                                (n) => n.id !== CH7_KANG_NIGHT_SUMMONS_NOTIFICATION.id
+                              )
+                            );
+                            setBannerNotifications((prev) =>
+                              prev.filter(
+                                (n) => n.id !== CH7_KANG_NIGHT_SUMMONS_NOTIFICATION.id
+                              )
+                            );
+                            setJournalEntries((prev) =>
+                              prev.map((entry) =>
+                                entry.id === 'j7' &&
+                                !entry.body.includes(CH7_JOURNAL_AFTER_KANG_NIGHT_ADDENDUM)
+                                  ? {
+                                      ...entry,
+                                      body: `${entry.body}\n\n${CH7_JOURNAL_AFTER_KANG_NIGHT_ADDENDUM}`,
+                                    }
+                                  : entry
                               )
                             );
                           }
@@ -5888,7 +6586,6 @@ export default function App() {
                           }
                           if (selectedChapter === 7) {
                             if (accountId === 'kyu') setCh7CheckedKyuX(true);
-                            if (accountId === 'siwoo') setCh7CheckedSiwooX(true);
                             if (accountId === 'jihoon') setCh7CheckedJihoonX(true);
                           }
                         }}
@@ -6060,22 +6757,47 @@ export default function App() {
                             })),
                           }))}
                         stories={
-                          (selectedChapter === 5 && ch5LateNightDispatched) ||
-                          selectedChapter >= 6
+                          selectedChapter === 5 && ch5LateNightDispatched
                             ? [
                                 {
                                   ...CH5_JIHOON_DINNER_STORY,
-                                  seen:
-                                    selectedChapter >= 6
-                                      ? true
-                                      : ch5ViewedJihoonStory,
+                                  seen: ch5ViewedJihoonStory,
+                                },
+                              ]
+                            : selectedChapter === 6
+                            ? [
+                                {
+                                  ...CH6_SIWOO_GAS_STORY,
+                                  seen: ch6ViewedSiwooStory,
+                                },
+                                {
+                                  ...CH5_JIHOON_DINNER_STORY,
+                                  time: 'Sun · 22:54',
+                                  seen: true,
+                                },
+                              ]
+                            : selectedChapter >= 7
+                            ? [
+                                {
+                                  ...CH6_SIWOO_GAS_STORY,
+                                  seen: ch7ViewedSiwooStory,
+                                },
+                                {
+                                  ...CH5_JIHOON_DINNER_STORY,
+                                  time: 'Sun · 22:54',
+                                  seen: ch7ViewedJihoonStory,
                                 },
                               ]
                             : []
                         }
                         onViewStory={(storyId) => {
                           if (storyId === CH5_JIHOON_DINNER_STORY.id) {
-                            setCh5ViewedJihoonStory(true);
+                            if (selectedChapter === 5) setCh5ViewedJihoonStory(true);
+                            if (selectedChapter === 7) setCh7ViewedJihoonStory(true);
+                          }
+                          if (storyId === CH6_SIWOO_GAS_STORY.id) {
+                            if (selectedChapter === 6) setCh6ViewedSiwooStory(true);
+                            if (selectedChapter === 7) setCh7ViewedSiwooStory(true);
                           }
                         }}
                         onSelectProfile={(accountId) => {
@@ -6907,6 +7629,126 @@ export default function App() {
             )}
           </AnimatePresence>
 
+          {/* Sanghyeok Inner Thought Popup — Chapter 7 Check Kyu & Jihoon on X and Instagram */}
+          <AnimatePresence>
+            {ch7AfterHyunjunThoughtOpen && !isLocked && !chapterTransition && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2 }}
+                className="absolute inset-0 z-[57] flex items-center justify-center bg-black/65 px-5 backdrop-blur-sm"
+              >
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.92, y: 12 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.94, y: 8 }}
+                  transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+                  className="w-full max-w-[310px] overflow-hidden rounded-[22px] border border-white/15 bg-[#15171e]/98 text-left shadow-[0_24px_60px_rgba(0,0,0,0.88)]"
+                >
+                  <div className="px-5 pt-5 pb-4">
+                    <div className="flex items-center justify-between gap-2 text-zinc-400">
+                      <div className="flex items-center gap-2">
+                        <Search className="h-4 w-4 shrink-0 text-sky-400" />
+                        <span className="text-[11px] font-semibold tracking-[0.12em] uppercase">
+                          Lee Sanghyeok
+                        </span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setCh7AfterHyunjunThoughtOpen(false)}
+                        aria-label="Close thought"
+                        className="flex h-6 w-6 items-center justify-center rounded-full text-zinc-400 hover:bg-white/10 hover:text-white"
+                      >
+                        <X className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                    <p className="mt-2.5 text-[14.5px] leading-relaxed font-medium text-white italic">
+                      &ldquo;Minseok mentioned Kyu and Jihoon, what were they doing by that time?&rdquo;
+                    </p>
+                  </div>
+                  <div className="grid grid-cols-2 divide-x divide-white/10 border-t border-white/10 bg-white/[0.03]">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setCh7AfterHyunjunThoughtOpen(false);
+                        handleOpenApp('x');
+                      }}
+                      className="min-h-[44px] text-[13px] font-semibold text-sky-400 transition-colors hover:bg-sky-500/15 hover:text-sky-300"
+                    >
+                      Open X
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setCh7AfterHyunjunThoughtOpen(false);
+                        handleOpenApp('instagram');
+                      }}
+                      className="min-h-[44px] text-[13px] font-semibold text-pink-400 transition-colors hover:bg-pink-500/15 hover:text-pink-300"
+                    >
+                      Open Instagram
+                    </button>
+                  </div>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {/* Sanghyeok Inner Thought Popup — Chapter 7 Report Back to Inspector Kang via Email */}
+          <AnimatePresence>
+            {ch7KangReportThoughtOpen && !isLocked && !chapterTransition && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2 }}
+                className="absolute inset-0 z-[57] flex items-center justify-center bg-black/65 px-5 backdrop-blur-sm"
+              >
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.92, y: 12 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.94, y: 8 }}
+                  transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+                  className="w-full max-w-[310px] overflow-hidden rounded-[22px] border border-white/15 bg-[#15171e]/98 text-left shadow-[0_24px_60px_rgba(0,0,0,0.88)]"
+                >
+                  <div className="px-5 pt-5 pb-4">
+                    <div className="flex items-center justify-between gap-2 text-zinc-400">
+                      <div className="flex items-center gap-2">
+                        <Mail className="h-4 w-4 shrink-0 text-sky-400" />
+                        <span className="text-[11px] font-semibold tracking-[0.12em] uppercase">
+                          Lee Sanghyeok
+                        </span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setCh7KangReportThoughtOpen(false)}
+                        aria-label="Close thought"
+                        className="flex h-6 w-6 items-center justify-center rounded-full text-zinc-400 hover:bg-white/10 hover:text-white"
+                      >
+                        <X className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                    <p className="mt-2.5 text-[14.5px] leading-relaxed font-medium text-white italic">
+                      &ldquo;I should probably report back to Inspector Kang about everything I found.&rdquo;
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCh7KangReportThoughtOpen(false);
+                      setCh7KangReportMailPending(true);
+                      handleOpenApp('mail');
+                    }}
+                    className="flex w-full min-h-[46px] items-center justify-center gap-2 border-t border-white/10 bg-sky-500/18 px-4 text-[13px] font-semibold text-sky-300 transition-colors hover:bg-sky-500/28 hover:text-white"
+                  >
+                    <Mail className="h-4 w-4 shrink-0" />
+                    <span>Open Email</span>
+                  </button>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
           {/* Chapter 6 Fade-to-Black Transition -> Two Hours Later (17:10) Asking Hyunjun Where Minseok Lives */}
           <AnimatePresence>
             {ch6MinseokVisitFadeTransition && (
@@ -7075,6 +7917,279 @@ export default function App() {
                 <p className="mt-2 max-w-[250px] text-[13px] leading-relaxed text-zinc-400">
                   A few hours pass back at Dorm 304...
                 </p>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {/* Chapter 7 Black-Screen Scene (19:00) -> Gyeong-gwan General Hospital Observation */}
+          <AnimatePresence>
+            {ch7HospitalScenePhase && (
+              <motion.div
+                key="ch7-hospital-scene-overlay"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.65, ease: 'easeInOut' }}
+                onClick={() => {
+                  if (ch7HospitalScenePhase !== 'subtitles') return;
+                  if (
+                    ch7HospitalSceneStep <
+                    CH7_HOSPITAL_SUBTITLES.length - 1
+                  ) {
+                    setCh7HospitalSceneStep((prev) => prev + 1);
+                  } else {
+                    handleFinishCh7HospitalScene();
+                  }
+                }}
+                className={`absolute inset-0 z-[59] flex flex-col bg-black px-7 text-center select-none ${
+                  ch7HospitalScenePhase === 'subtitles'
+                    ? 'cursor-pointer justify-between pt-14 pb-11'
+                    : 'items-center justify-center'
+                }`}
+              >
+                {ch7HospitalScenePhase === 'intro' ? (
+                  <>
+                    <span className="text-[11px] font-semibold tracking-[0.26em] text-zinc-500 uppercase">
+                      Later That Evening
+                    </span>
+                    <p className="mt-3 text-[24px] font-bold tracking-tight text-white tabular-nums">
+                      19:00
+                    </p>
+                    <p className="mt-2 max-w-[260px] text-[13px] leading-relaxed text-zinc-400">
+                      Gyeong-gwan General Hospital · Diagnostic Wing...
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <div className="flex items-center justify-between text-[11px] text-zinc-500">
+                      <span className="font-mono tracking-[0.18em] uppercase tabular-nums">
+                        19:00 · {ch7HospitalSceneStep + 1} /{' '}
+                        {CH7_HOSPITAL_SUBTITLES.length}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleFinishCh7HospitalScene();
+                        }}
+                        className="rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
+                      >
+                        Skip
+                      </button>
+                    </div>
+
+                    <AnimatePresence mode="wait">
+                      {(() => {
+                        const beat =
+                          CH7_HOSPITAL_SUBTITLES[ch7HospitalSceneStep];
+                        if (!beat) return null;
+                        return (
+                          <motion.div
+                            key={beat.id}
+                            initial={{ opacity: 0, y: 10 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -8 }}
+                            transition={{ duration: 0.35, ease: 'easeOut' }}
+                            className="my-auto flex flex-col items-center px-1"
+                          >
+                            {beat.kind === 'dialogue' && beat.speaker && (
+                              <span
+                                className={`mb-3 text-[11px] font-semibold tracking-[0.2em] uppercase ${
+                                  beat.speaker.startsWith('Lee Sanghyeok')
+                                    ? 'text-sky-400'
+                                    : 'text-amber-300'
+                                }`}
+                              >
+                                {beat.speaker}
+                              </span>
+                            )}
+                            <p
+                              className={`max-w-[300px] text-[14.5px] leading-[1.7] ${
+                                beat.kind === 'narration'
+                                  ? 'font-normal text-zinc-300 italic'
+                                  : 'font-medium text-white'
+                              }`}
+                            >
+                              {beat.text}
+                            </p>
+                          </motion.div>
+                        );
+                      })()}
+                    </AnimatePresence>
+
+                    <div className="flex flex-col items-center gap-3">
+                      <div className="flex items-center gap-1.5">
+                        {CH7_HOSPITAL_SUBTITLES.map((item, idx) => (
+                          <span
+                            key={item.id}
+                            className={`h-1 rounded-full transition-all ${
+                              idx === ch7HospitalSceneStep
+                                ? 'w-5 bg-white/80'
+                                : idx < ch7HospitalSceneStep
+                                ? 'w-1.5 bg-white/35'
+                                : 'w-1.5 bg-white/15'
+                            }`}
+                          />
+                        ))}
+                      </div>
+                      <span className="text-[11px] tracking-[0.16em] text-zinc-500 uppercase">
+                        {ch7HospitalSceneStep <
+                        CH7_HOSPITAL_SUBTITLES.length - 1
+                          ? 'Tap anywhere to continue'
+                          : 'Tap anywhere to finish'}
+                      </span>
+                    </div>
+                  </>
+                )}
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {/* Chapter 7 Fade-to-Black Transition -> 19:45 Returning Home to Dorm 304 */}
+          <AnimatePresence>
+            {ch7HomeFadeTransition && (
+              <motion.div
+                key="ch7-home-fade-transition"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.6, ease: 'easeInOut' }}
+                className="absolute inset-0 z-[59] flex flex-col items-center justify-center bg-black px-8 text-center"
+              >
+                <span className="text-[11px] font-semibold tracking-[0.26em] text-zinc-500 uppercase">
+                  Thirty Minutes Later
+                </span>
+                <p className="mt-3 text-[24px] font-bold tracking-tight text-white tabular-nums">
+                  19:45
+                </p>
+                <p className="mt-2 max-w-[250px] text-[13px] leading-relaxed text-zinc-400">
+                  Returning to Dorm 304...
+                </p>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {/* Sanghyeok Inner Thought Popup — Chapter 7 Suspicion About Wooje at the Hospital */}
+          <AnimatePresence>
+            {ch7WoojeThoughtOpen && !isLocked && !chapterTransition && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2 }}
+                className="absolute inset-0 z-[57] flex items-center justify-center bg-black/65 px-5 backdrop-blur-sm"
+              >
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.92, y: 12 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.94, y: 8 }}
+                  transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+                  className="w-full max-w-[310px] overflow-hidden rounded-[22px] border border-white/15 bg-[#15171e]/98 text-left shadow-[0_24px_60px_rgba(0,0,0,0.88)]"
+                >
+                  <div className="px-5 pt-5 pb-4">
+                    <div className="flex items-center justify-between gap-2 text-zinc-400">
+                      <div className="flex items-center gap-2">
+                        <Search className="h-4 w-4 shrink-0 text-amber-400" />
+                        <span className="text-[11px] font-semibold tracking-[0.12em] uppercase">
+                          Lee Sanghyeok
+                        </span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setCh7WoojeThoughtOpen(false);
+                          setCh7WoojeThoughtDone(true);
+                        }}
+                        aria-label="Close thought"
+                        className="flex h-6 w-6 items-center justify-center rounded-full text-zinc-400 hover:bg-white/10 hover:text-white"
+                      >
+                        <X className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                    <p className="mt-2.5 text-[14.5px] leading-relaxed font-medium text-white italic">
+                      &ldquo;What could Wooje have been doing at the hospital? I know Wangho told me not to suspect him, but this whole situation feels pretty strange.&rdquo;
+                    </p>
+                  </div>
+                  <div className="grid grid-cols-2 divide-x divide-white/10 border-t border-white/10 bg-white/[0.03]">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setCh7WoojeThoughtOpen(false);
+                        setCh7WoojeThoughtDone(true);
+                        handleOpenApp('instagram');
+                      }}
+                      className="min-h-[44px] text-[13px] font-semibold text-pink-400 transition-colors hover:bg-pink-500/15 hover:text-pink-300"
+                    >
+                      Open Instagram
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setCh7WoojeThoughtOpen(false);
+                        setCh7WoojeThoughtDone(true);
+                      }}
+                      className="min-h-[44px] text-[13px] font-semibold text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
+                    >
+                      Dismiss
+                    </button>
+                  </div>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {/* Chapter 7 End Screen -> Triggers after reading Inspector Kang's night summons email & returning to Home Screen */}
+          <AnimatePresence>
+            {ch7EndOverlayOpen && (
+              <motion.div
+                key="ch7-end-overlay"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.75, ease: 'easeInOut' }}
+                className="absolute inset-0 z-[60] flex flex-col items-center justify-center bg-black px-7 text-center"
+              >
+                <span className="text-[11px] font-semibold tracking-[0.28em] text-zinc-500 uppercase">
+                  End of Chapter 07
+                </span>
+                <h2 className="mt-3 text-[24px] font-bold tracking-tight text-white">
+                  Midnight Summons
+                </h2>
+                <p className="mt-1 text-[12px] font-medium tracking-[0.14em] text-zinc-500 uppercase">
+                  October 27 · 19:58
+                </p>
+                <p className="mt-5 max-w-[260px] text-[13.5px] leading-relaxed text-zinc-300">
+                  While Wangho heads out to game with Wooje, Sanghyeok waits quietly inside Dorm 304 for Inspector Kang’s unmarked escort to review the McDonald’s and neighborhood CCTV footage caught overnight.
+                </p>
+                <div className="mt-8 flex w-full max-w-[235px] flex-col gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCh7EndOverlayOpen(false);
+                      handleAdvanceWithTransition(8);
+                    }}
+                    className="min-h-[44px] w-full rounded-xl bg-white px-4 text-[13px] font-semibold text-black transition-colors hover:bg-zinc-200"
+                  >
+                    Advance to Chapter 08
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCh7EndOverlayOpen(false);
+                      setSelectedChapter(null);
+                    }}
+                    className="min-h-[42px] w-full rounded-xl border border-white/15 bg-white/10 px-4 text-[13px] font-medium text-white transition-colors hover:bg-white/15"
+                  >
+                    Return to Chapter Select
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setCh7EndOverlayOpen(false)}
+                    className="min-h-[40px] w-full rounded-xl border border-white/10 bg-transparent px-4 text-[12.5px] font-medium text-zinc-400 transition-colors hover:bg-white/5 hover:text-white"
+                  >
+                    Keep Exploring Phone
+                  </button>
+                </div>
               </motion.div>
             )}
           </AnimatePresence>

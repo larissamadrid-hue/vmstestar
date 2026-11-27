@@ -1,5 +1,6 @@
 import {
   AlarmItem,
+  BlackScreenSubtitleBeat,
   CalendarEvent,
   CallLogItem,
   CallScriptLine,
@@ -14,6 +15,7 @@ import {
   JournalScriptedIntro,
   MailItem,
   MailScriptedCompose,
+  NarrationMemoItem,
   NewsArticle,
   NoteItem,
   PhotoItem,
@@ -22,12 +24,27 @@ import {
   VoiceRecordingItem,
   WeatherCity,
   WhatsAppChat,
+  WhatsAppMessage,
 } from '../types/phone';
 import jihoonDinnerImg from '../assets/images/jihoon_suhwan_dinner_1795549583832.jpg';
+import dormDeskRamenImg from '../assets/images/dorm_desk_ramen_1795458710161.jpg';
+import dormHallwayNightImg from '../assets/images/dorm_hallway_night_1795458710991.jpg';
+import dormWindowStreetImg from '../assets/images/dorm_window_street_1795458710655.jpg';
+import dormKitchenNightImg from '../assets/images/dorm_kitchen_night_1795458711193.jpg';
+import { resolveAssetUrl } from '../utils/assets';
 import {
   loadChatsForChapter,
+  loadComposeMailById,
   loadDossiersForState,
+  loadEmailById,
   loadGalleryFolderPhotos,
+  loadInitialMails,
+  loadJournalAddendumById,
+  loadJournalByChapterList,
+  loadJournalEntryById,
+  loadJournalScriptedIntro,
+  loadNarrationMemo,
+  loadNewsArticles,
   loadNotesForChapter,
   loadProfileAvatars,
   loadProfileIgPosts,
@@ -38,7 +55,7 @@ import {
 const PROFILE_AVATARS = loadProfileAvatars();
 
 // Uploaded social media icons (WhatsApp, X, Instagram only — never used on Case Files)
-const SOCIAL_MEDIA_AVATARS: Record<string, string> = {
+const RAW_SOCIAL_MEDIA_AVATARS: Record<string, string> = {
   ...PROFILE_AVATARS,
   dohyeon: '/assets/aistudio/Dohyeon_54ba48bc.png',
   wangho: '/assets/aistudio/Wangho_16f58163.png',
@@ -66,7 +83,12 @@ const SOCIAL_MEDIA_AVATARS: Record<string, string> = {
   siwoo: '/assets/aistudio/siwoo_cb90276a.jpg',
   suhwan: '/assets/aistudio/suhwan_4520cf29.jpg',
   eunji: '/assets/aistudio/eunji_3e4b949a.jpg',
+  twinskulls: '/assets/aistudio/image_27a05910.png',
 };
+
+const SOCIAL_MEDIA_AVATARS: Record<string, string> = Object.fromEntries(
+  Object.entries(RAW_SOCIAL_MEDIA_AVATARS).map(([k, v]) => [k, resolveAssetUrl(v) || v])
+);
 
 export const CHAPTERS: ChapterInfo[] = [
   {
@@ -134,249 +156,7 @@ export const CHAPTERS: ChapterInfo[] = [
   },
 ];
 
-export const NEWS_ARTICLES: NewsArticle[] = [
-  {
-    id: 'allstar-2008',
-    source: 'gyeonggwan-herald.kr · Breaking News',
-    headline:
-      'ERROR REIGNITED: 2008 TRAGEDY RESURFACES AS BAND MEMBERS FOUND MURDERED; EVIDENTIARY COSTUME STOLEN FROM POLICE VAULT',
-    byline: 'By Kim K. · Senior Crime Reporter',
-    sections: [
-      {
-        heading: '',
-        paragraphs: [
-          'GYEONG-GWAN — The haunting ghosts of 2008 have officially returned to drag this scenic city back into a living nightmare. Eighteen years after a string of horrific home invasions tore through our community—leaving families shattered and a baby boy vanished without a trace—law enforcement has confirmed that a new wave of violence has struck at the heart of Gyeong-gwan.',
-          'Emergency services responded to a massive blaze at the rehearsal garage of local rock group AllStar. What initial responders treated as a catastrophic structure fire quickly turned into an active homicide investigation.',
-          'According to police sources, all five members of AllStar were discovered dead inside the burned shell of the facility. Investigators report that the victims did not perish from smoke inhalation; several members bore clear signs of prolonged physical torture, while others suffered fatal stab wounds prior to the ignition of the property.',
-          '"This was not an accident," Chief Inspector Park stated during a brief midnight press conference outside the cordoned-off perimeter. "This was a calculated, deliberate act of absolute violence."',
-        ],
-      },
-      {
-        heading: 'BREACH AT PRECINCT HEADQUARTERS',
-        paragraphs: [
-          'Adding to the growing panic gripping residents, internal law enforcement sources have confirmed a staggering security breach at the central police station. Merely days before the garage fire, the original rabbit costume—the infamous makeshift disguise worn during the 2008 spree murders—was reported missing from the high-security evidence locker.',
-          'Authorities have yet to explain how an intruder managed to bypass precinct surveillance to retrieve the relic, but the connection is now undeniable. Eyewitnesses near the AllStar garage reported seeing a tall figure fleeing the alleyways clad in the distinctive, rabbit mask moments before flames engulfed the building.',
-        ],
-      },
-      {
-        heading: 'A TOWN ON EDGE',
-        paragraphs: [
-          "The brutal massacre of AllStar has sent shockwaves through local neighborhoods, reigniting open wounds for survivors who lost their loved ones in the original tragedy. With no suspects currently in custody and a killer actively donning the mantle of Gyeong-gwan's worst nightmare, local officials have urged all residents to keep doors bolted and avoid walking alone after dark.",
-        ],
-      },
-    ],
-  },
-  {
-    id: 'burned-vehicle',
-    source: 'gyeonggwan-herald.kr · Urgent Update',
-    headline:
-      'NIGHT OF HORROR: RESIDENT FOUND BURNED ALIVE IN VEHICLE AS TOWN FEARS RETURN OF 2008 SERIAL KILLER',
-    byline: 'By Kim K. · Senior Crime Reporter',
-    sections: [
-      {
-        heading: '',
-        paragraphs: [
-          'At approximately 11:45 PM on Sunday, local fire brigades arrived at the residential sector near Gyeong-gwan Park following frantic 911 calls reporting an explosion and towering flames. Upon extinguishing the blaze, firefighters made a horrifying discovery inside the scorched frame of a sedan: the charred remains of an local woman, locked inside her own vehicle.',
-          'Coroner reports and preliminary forensic checks indicate the victim did not die from a collision or mechanical failure. Traces of accelerants were found splashed across the interior, confirming the fire was intentionally set while the victim was still alive inside.',
-          '"We are treating this incident as a targeted homicide of extreme brutality," stated a lead police spokesperson during an early morning briefing outside precinct headquarters. "Our forensic team is working around the clock to piece together the victim\'s final moments."',
-          'Residents were quick to draw terrifying parallels to the notorious 2008 spree murders, which began with similar acts of targeted cruelty against local households. Panic spread further as unconfirmed reports from precinct insiders suggested that local surveillance footage showed a masked figure fleeing the scene moments after the vehicle was engulfed in flames.',
-          'As fear grips Gyeong-gwan once more, local authorities have urged all citizens to keep their doors locked, report suspicious activity immediately, and avoid traveling alone after dark while the investigation unfolds.',
-        ],
-      },
-    ],
-  },
-  {
-    id: 'archive-2008',
-    source: 'gyeonggwan-herald.kr · Nov 2008 Archive',
-    headline:
-      'SPECIAL REPORT (2008): GYEONG-GWAN MOURNS AS HOME INVASION SPREE ENDS WITHOUT ARREST; ONE INFANT STILL MISSING',
-    byline: 'By Han J. · Gyeong-gwan Herald Archive (November 14, 2008)',
-    sections: [
-      {
-        heading: '',
-        paragraphs: [
-          'GYEONG-GWAN — Two weeks after the final siren faded along Seongnam-ro, Gyeong-gwan remains wrapped in an uneasy silence. What began as a series of unexplained break-ins escalated into the darkest autumn in the city’s history, leaving multiple households slaughtered behind locked doors.',
-          'Police investigators confirmed yesterday that the perpetrator—known in witness statements only for a ragged white rabbit costume—has ceased all known activity following the final home invasion on October 29. Despite sweeping roadblocks and door-to-door searches across every district, no suspect was ever apprehended.',
-        ],
-      },
-      {
-        heading: 'THE SURVIVORS AND THE VANISHED CHILD',
-        paragraphs: [
-          'Among the devastating losses, two children survived the worst nights of the rampage. One young boy was pulled from a back closet after witnessing his family’s murder, while older sibling Han Wangho lost his entire household on the night the attacker broke into their residence.',
-          'In the most haunting detail of the case file, police confirmed that Wangho’s infant brother vanished from his crib during the chaos of that night. Search dogs lost the scent near the old rail overpass, and no ransom demand was ever received.',
-        ],
-      },
-      {
-        heading: 'EVIDENCE SEALED AS COLD CASE',
-        paragraphs: [
-          'Before disappearing, the assailant discarded the bloodstained rabbit suit inside an abandoned utility shed near the riverfront. Forensics lifted no usable fingerprints or DNA from the weathered fabric.',
-          'Chief Inspector Park’s predecessor officially transferred the costume and scene files to the central precinct evidence vault this week. While the city slowly tries to reopen its schools and markets, grieving families say Gyeong-gwan will never truly heal until the killer is found and the missing baby is brought home.',
-        ],
-      },
-    ],
-  },
-  {
-    id: 'minhyung-murder',
-    source: 'gyeonggwan-herald.kr · Breaking Crime',
-    headline:
-      'UNIVERSITY STUDENT FOUND DEAD IN WOODS NEAR PRIVATE RESIDENCE HOURS AFTER HOUSE PARTY',
-    byline: 'By Kim K. & Kiin · Gyeong-gwan Crime Desk (Saturday, Oct 24)',
-    sections: [
-      {
-        heading: '',
-        paragraphs: [
-          'GYEONG-GWAN — Police cordoned off a steep wooded hillside near Seongnam Ridge early Saturday morning after a local groundskeeper discovered the lifeless body of a young university student hidden in thick undergrowth roughly two hundred meters from a private villa where dozens of guests had gathered the night before.',
-          'Authorities have officially identified the victim as 24-year-old Lee Minhyung, a student residing at Dorm 304 on Seongnam-ro. Paramedics pronounced him dead at the scene just after 08:30 AM.',
-          'According to initial precinct statements, the gathering—hosted at the residence of well-connected local resident Dohyeon—ran late past midnight with loud music and heavy foot traffic along the driveway.',
-        ],
-      },
-      {
-        heading: 'NO SIGNS OF ACCIDENTAL FALL',
-        paragraphs: [
-          'Investigators quickly ruled out an accidental fall or medical emergency. Evidence markers lined the narrow dirt path leading from the villa’s rear garden fence into the treeline, and forensic teams spent four hours photographing drag marks in the damp pine needles.',
-          'Though police declined to disclose whether the stolen 2008 rabbit mask or signature restraint marks were present at the scene, witnesses confirmed detective units sealed off the entire ridge road before sunrise.',
-          '"We are treating this death as a homicide," a precinct spokesperson told reporters gathered outside the perimeter gate. "Every single person who attended last night’s gathering—or walked near the ridge after midnight—is being summoned for formal questioning today."',
-        ],
-      },
-      {
-        heading: 'PANIC INSIDE DORM 304',
-        paragraphs: [
-          'Word of Minhyung’s murder tore through university circles within an hour, hitting Dorm 304 hardest where the victim lived alongside three housemates.',
-          'Students who left the party before 01:00 told reporters the side gate behind Dohyeon’s patio had been left unlatched all evening despite assurances of private security. Gyeong-gwan Police Headquarters is urging anyone with photos, call logs, or dashcam footage from Seongnam Ridge between 23:00 and 03:00 to report immediately.',
-        ],
-      },
-    ],
-  },
-  {
-    id: 'chief-murder',
-    source: 'gyeonggwan-herald.kr · Breaking Crime',
-    headline:
-      'PRECINCT IN SHOCK: POLICE LIEUTENANT AND WIFE FOUND MURDERED AT HOME BEFORE DAWN; ALL ELECTRONIC EVIDENCE DESTROYED',
-    byline: 'By Kim K. & Kiin · Gyeong-gwan Crime Desk (Sunday, Oct 25)',
-    sections: [
-      {
-        heading: '',
-        paragraphs: [
-          'GYEONG-GWAN — Tragedy struck directly at the heart of law enforcement before sunrise Sunday morning as the senior Chief Lieutenant leading Gyeong-gwan’s serial homicide task force and his wife were discovered murdered inside their private residence.',
-          'Responding officers arrived at the quiet residential lane just before 06:30 AM after neighbors reported shattered study windows and an unlatched side entrance. Both victims succumbed to fatal injuries hours earlier while the neighborhood slept.',
-        ],
-      },
-      {
-        heading: 'PARTY VIDEO FOOTAGE AND DEVICES SYSTEMATICALLY SMASHED',
-        paragraphs: [
-          'According to precinct insiders, the attacker did not steal valuables or money from the household. Instead, every single electronic device inside the lieutenant’s home—personal phones, laptops, external hard drives, and the party video recordings recently submitted as key evidence in Lee Minhyung’s murder—was violently smashed and rendered unreadable.',
-          'Sources confirm the lieutenant had taken raw footage from Dohyeon’s residence and the victim’s confiscated mobile phone home late Saturday evening to inspect the video frame by frame.',
-        ],
-      },
-      {
-        heading: 'INVESTIGATION CRIPPLED AS FEAR GRIPS STUDENTS',
-        paragraphs: [
-          'With digital forensics teams unable to recover data from the shattered storage units inside the study, investigators now face the chilling reality that the killer knew exact precinct movements—and struck solely to erase what was recorded at Friday night’s party.',
-          'Uniformed patrols have surrounded Gyeong-gwan University dormitories, while panicked students—particularly witnesses questioned yesterday—are packing bags to leave the city altogether.',
-        ],
-      },
-    ],
-  },
-  {
-    id: 'missing-baby-2008-case',
-    source: 'missingkids.or.kr · 2008 Cold Case Registry',
-    headline:
-      '2008 MISSING CHILDREN SOUTH KOREA — UNSOLVED CASE #GG-0814 (GYEONG-GWAN INFANT ABDUCTION)',
-    byline: 'National Missing Children Archive · Case Updated 2024',
-    sections: [
-      {
-        heading: 'CASE SUMMARY: OCTOBER 29, 2008',
-        paragraphs: [
-          'Victim Name: Han Infant (Minor Male, abducted at approximately 20 months old during the Gyeong-gwan home invasion). Both parents were fatally assaulted inside the family residence; older sibling Han Wangho survived undetected in an upstairs closet.',
-          'Despite nationwide Missing Children South Korea broadcasts in late 2008, no ransom contact was ever made and no remains were ever recovered from the scene or nearby riverfront.',
-        ],
-      },
-      {
-        heading: 'OVERLOOKED WITNESS LEAD & REGISTRY ANOMALY',
-        paragraphs: [
-          'Two days after the Gyeong-gwan home invasion, a nighttime bus terminal attendant reported seeing an agitated woman clutching a crying toddler wrapped in a dark wool blanket near the old rail overpass—roughly 400 meters from where police dogs lost the infant’s scent.',
-          'A follow-up civil registry audit six years later flagged a delayed out-of-hospital birth registration filed in a neighboring district during November 2008 under a newly relocated single guardian. Gyeong-gwan Police closed the inquiry without DNA verification after the original lead detective retired.',
-        ],
-      },
-    ],
-  },
-  {
-    id: 'unregistered-adoption-2008',
-    source: 'koreacoldcase.org · Investigative Forum Archive',
-    headline:
-      '2008 GYEONG-GWAN MISSING BABY THREAD: WHISPERS OF A HOUSEHOLD EMPLOYEE & FORGED BIRTH PAPERS',
-    byline: 'Archived South Korea Cold Case Community · Updated Thread',
-    sections: [
-      {
-        heading: '',
-        paragraphs: [
-          'Thread excerpt on 2008 missing children South Korea cases: Several long-time Gyeong-gwan residents still question why the perpetrator spared—or took—the Han family baby when every adult in the house was killed.',
-          'One archived post from 2011 mentions a woman who had previously worked domestic shifts in the Old District suddenly moving away that autumn with a young boy around the missing baby’s exact age, cutting off former neighbors and refusing all school medical checks.',
-        ],
-      },
-      {
-        heading: 'RECENT 2026 RE-INDEXED COMMENT',
-        paragraphs: [
-          'Forum note: The family reportedly quietly moved back toward Gyeong-gwan Old District this semester. Residents who tried questioning the guardian about old hospital records were threatened with police harassment complaints.',
-        ],
-      },
-    ],
-  },
-  {
-    id: 'ggpd-2008-evidence-report',
-    source: 'ggpd.gov.kr · Public Cold Case Report #GG-0814-B',
-    headline:
-      'POLICE FIELD REPORT (DECLASSIFIED EXCERPT): OVERPASS SCENT TRAIL & UNREGISTERED GUARDIAN MATCH IN 2008 INFANT ABDUCTION',
-    byline: 'Gyeong-gwan Police Department · Cold Case Review Unit',
-    sections: [
-      {
-        heading: 'CANINE TRACKING & WITNESS LOG (OCT 29 – NOV 1, 2008)',
-        paragraphs: [
-          'Field log 08-412 confirms tracking units followed trace infant scent north from the Han residence for 420 meters before losing the trail beside the Seongnam-ro rail overpass stairs—pointing directly to vehicle or bus transfer.',
-          'Transit terminal attendant Kang testified seeing a panicked woman wearing a dark coat carrying a bundled toddler toward the late provincial bus platform at 05:40 AM, roughly 36 hours after the break-in.',
-        ],
-      },
-      {
-        heading: 'UNCLOSED CROSS-REFERENCE FLAG',
-        paragraphs: [
-          'A follow-up memo recommended cross-checking delayed late-2008 home-birth filings across surrounding districts for male infants registered without hospital delivery records, noting a former Old District housekeeper resigned without forwarding address that same week.',
-        ],
-      },
-    ],
-  },
-  {
-    id: 'seongnam-hospital-audit-2008',
-    source: 'seoul-herald.kr · National Investigative Report',
-    headline:
-      '2009 AUDIT REVEALS LOOPHOLES IN DELAYED HOME-BIRTH REGISTRATIONS AFTER 2008 MISSING CHILDREN SOUTH KOREA WAVE',
-    byline: 'By National Civic Desk · Archived Public Report',
-    sections: [
-      {
-        heading: 'DELAYED REGISTRATIONS WITHOUT MATERNITY VERIFICATION',
-        paragraphs: [
-          'Following public outrage over unresolved 2008 missing children cases across South Korea, an internal municipal audit uncovered dozens of late birth certificates issued in November–December 2008 using witness affidavits instead of hospital delivery slips.',
-          'Child protection advocates warned that an abducted infant could easily be given a new surname and enrolled in primary school years later without triggering national missing-child DNA databases.',
-        ],
-      },
-    ],
-  },
-  {
-    id: 'univ-campus-safety-report',
-    source: 'ggu.ac.kr · University Campus Safety Report',
-    headline:
-      'CAMPUS SAFETY BULLETIN: PATROL EXPANSION COVERING GYEONG-GWAN UNIVERSITY QUAD, DORM 304 & ALL CAMPUS FLATS',
-    byline: 'Gyeong-gwan University Student Affairs & Campus Security',
-    sections: [
-      {
-        heading: 'ENHANCED ENTRY CONTROLS ACROSS BUILDINGS A, B & C',
-        paragraphs: [
-          'Effective immediately, keycard locks remain engaged 24 hours a day across Dorm 304 and all Campus Flats residential buildings—North Wing (Bldg A), East Courtyard (Bldg B), and Riverside Annex (Bldg C).',
-          'Students walking between Humanities Hall, Arts Studio, and Campus Flats after 19:00 are urged to travel in groups or request campus security escorts from the Main Quad kiosk.',
-        ],
-      },
-    ],
-  },
-];
+export const NEWS_ARTICLES: NewsArticle[] = loadNewsArticles();
 
 const EXTRA_CHAT_AVATARS: Record<string, string> = {
   police: PROFILE_AVATARS.chief_lieutenant,
@@ -415,13 +195,15 @@ export function getNotesForChapter(
 export function getDossiersForState(
   chapterId: number,
   deadCharacterIds: string[] = [],
-  activeTriggers: string[] = []
+  activeTriggers: string[] = [],
+  missingCharacterIds: string[] = []
 ): CharacterDossier[] {
   return loadDossiersForState(
     chapterId,
     PROFILE_AVATARS,
     deadCharacterIds,
-    activeTriggers
+    activeTriggers,
+    missingCharacterIds
   );
 }
 
@@ -600,7 +382,7 @@ export const INITIAL_PHOTOS: PhotoItem[] = [
     date: 'Oct 22 · 03:40',
     location: 'Dorm 304 · Study Desk',
     palette: ['#292018', '#523b28', '#8c6b4f'],
-    dataUrl: '/src/assets/images/dorm_desk_ramen_1795458710161.jpg',
+    dataUrl: dormDeskRamenImg,
     favorite: true,
     caption:
       'Messy desk inside Room 304-D with open observation notebooks and an empty ramen cup.',
@@ -613,7 +395,7 @@ export const INITIAL_PHOTOS: PhotoItem[] = [
     date: 'Oct 22 · 04:00',
     location: 'Dorm 304 · 3rd Floor Corridor',
     palette: ['#18181b', '#27272a', '#3f3f46'],
-    dataUrl: '/src/assets/images/dorm_hallway_night_1795458710991.jpg',
+    dataUrl: dormHallwayNightImg,
     favorite: false,
     caption:
       'Dimly lit corridor outside Rooms 304-A, 304-B, and 304-C before dawn.',
@@ -626,7 +408,7 @@ export const INITIAL_PHOTOS: PhotoItem[] = [
     date: 'Oct 22 · 03:52',
     location: 'Dorm 304 · East Window',
     palette: ['#0f172a', '#1e293b', '#475569'],
-    dataUrl: '/src/assets/images/dorm_window_street_1795458710655.jpg',
+    dataUrl: dormWindowStreetImg,
     favorite: false,
     caption:
       'Looking out through half-open blinds onto the quiet street below Dorm 304.',
@@ -639,7 +421,7 @@ export const INITIAL_PHOTOS: PhotoItem[] = [
     date: 'Oct 22 · 03:30',
     location: 'Dorm 304 · Common Kitchen',
     palette: ['#1c1917', '#292524', '#57534e'],
-    dataUrl: '/src/assets/images/dorm_kitchen_night_1795458711193.jpg',
+    dataUrl: dormKitchenNightImg,
     favorite: false,
     caption:
       'Black coffee mug left on the shared counter near the electric kettle.',
@@ -678,28 +460,7 @@ export const INITIAL_PHOTOS: PhotoItem[] = [
   },
 ];
 
-export const INITIAL_MAILS: MailItem[] = [
-  {
-    id: 'e1',
-    from: 'Gyeong-gwan University',
-    email: 'registrar@gguniv.edu',
-    subject: 'Enrollment & Dormitory Placement Confirmed — Lee S.',
-    preview: 'Your transfer enrollment and single-room assignment at Dorm 304 have been finalized.',
-    body: 'Dear Lee S.,\n\nYour transfer enrollment for the current semester and room assignment at Dorm 304 are confirmed.\n\nPlease note that due to increased nighttime patrols, main residence gates lock at 22:00.\n\nOffice of Student Affairs · Gyeong-gwan',
-    time: '02:15',
-    unread: true,
-  },
-  {
-    id: 'e2',
-    from: 'Gyeong-gwan Municipal Alert',
-    email: 'alerts@gyeonggwan.gov',
-    subject: 'URGENT: Nighttime Safety Advisory Issued',
-    preview: 'Residents are urged to stay indoors after dark following recent violent incidents.',
-    body: 'OFFICIAL BULLETIN\n\nFollowing the brutal murders at the AllStar rehearsal garage, municipal authorities and law enforcement have increased nighttime patrols across Gyeong-gwan and urged residents to remain indoors after dark.',
-    time: '00:40',
-    unread: false,
-  },
-];
+export const INITIAL_MAILS: MailItem[] = loadInitialMails();
 
 export const INITIAL_EVENTS: CalendarEvent[] = [
   {
@@ -728,7 +489,7 @@ export const INITIAL_EVENTS: CalendarEvent[] = [
   },
 ];
 
-const JOURNAL_BY_CHAPTER: { chapter: number; entry: JournalEntry }[] = [
+const FALLBACK_JOURNAL_BY_CHAPTER: { chapter: number; entry: JournalEntry }[] = [
   {
     chapter: 6,
     entry: {
@@ -791,6 +552,12 @@ const JOURNAL_BY_CHAPTER: { chapter: number; entry: JournalEntry }[] = [
   },
 ];
 
+const LOADED_JOURNAL_BY_CHAPTER = loadJournalByChapterList();
+const JOURNAL_BY_CHAPTER: { chapter: number; entry: JournalEntry }[] =
+  LOADED_JOURNAL_BY_CHAPTER.length > 0
+    ? LOADED_JOURNAL_BY_CHAPTER.filter((item) => item.chapter <= 6)
+    : FALLBACK_JOURNAL_BY_CHAPTER;
+
 export function getJournalForChapter(chapterId: number): JournalEntry[] {
   return JOURNAL_BY_CHAPTER.filter((item) => item.chapter <= chapterId).map((item) => {
     if (item.chapter === 6 && chapterId >= 7) {
@@ -812,26 +579,38 @@ export function getJournalForChapter(chapterId: number): JournalEntry[] {
 
 export const INITIAL_JOURNAL: JournalEntry[] = getJournalForChapter(1);
 
-export const CH5_JOURNAL_SCRIPT: JournalScriptedIntro = {
-  id: 'j5',
-  title: 'Day 05 — Weighing the Offer',
-  mood: 'Cautious',
-  date: 'Sunday, Oct 25',
-  prefilledText:
-    'The Chief Lieutenant is gone and every local channel at the station has gone dark. Whoever messaged me from that blocked number already knows Inspector Kang Minhyeok by name. ',
-  typedText:
-    "I'm thinking about accepting this unknown number's proposal—only if we meet somewhere public and safe. If they truly answer to the inspector, they might be my only real ally left in Gyeong-gwan.",
-};
+export const CH5_JOURNAL_SCRIPT: JournalScriptedIntro =
+  loadJournalScriptedIntro('j5') ?? {
+    id: 'j5',
+    title: 'Day 05 — Weighing the Offer',
+    mood: 'Cautious',
+    date: 'Sunday, Oct 25',
+    prefilledText:
+      'The Chief Lieutenant is gone and every local channel at the station has gone dark. Whoever messaged me from that blocked number already knows Inspector Kang Minhyeok by name. ',
+    typedText:
+      "I'm thinking about accepting this unknown number's proposal—only if we meet somewhere public and safe. If they truly answer to the inspector, they might be my only real ally left in Gyeong-gwan.",
+  };
 
 export const CH5_JIHOON_DINNER_STORY: IgStoryItem = {
   id: 'ig-story-jihoon-ch5',
   accountId: 'jihoon',
-  imageUrl: jihoonDinnerImg,
-  caption: 'Late dinner out tonight 🍜',
+  imageUrl: resolveAssetUrl('/assets/aistudio/image_9fab2999.png')!,
+  caption: 'stop to get food.',
   taggedHandle: '@suhwan.p',
   taggedAccountId: 'suhwan',
-  location: 'Seongnam Bistro · Dinner',
+  location: 'Seongnam Drive-Thru',
   time: '6m',
+};
+
+export const CH6_SIWOO_GAS_STORY: IgStoryItem = {
+  id: 'ig-story-siwoo-mon2am',
+  accountId: 'siwoo',
+  imageUrl: resolveAssetUrl('/assets/aistudio/image_f68fb420.png')!,
+  caption: '04:00 AM.',
+  taggedHandle: '@dohyeon.vip',
+  taggedAccountId: 'dohyeon',
+  location: 'Outskirts Self-Service Station',
+  time: 'Mon · 04:00 AM',
 };
 
 export const CH5_INSPECTOR_CALL_SCRIPT: {
@@ -943,9 +722,11 @@ export const CH5_INSPECTOR_CALL_SCRIPT: {
 };
 
 export const CH6_JOURNAL_AFTER_WANGHO_ADDENDUM =
+  loadJournalAddendumById('ch6_wangho') ??
   "Update (10:52): Checked Wangho's social feeds—nothing violent, only an obsession over proving someone in his neighborhood is his brother. Soon after, Wangho messaged saying a neighbor called the police to file a report on him; he insists Geumjae is his missing brother and suspects Geumjae's adoptive mother may be tied to the 2008 killer.";
 
 export const CH6_JOURNAL_AFTER_SAFARI_ADDENDUM =
+  loadJournalAddendumById('ch6_safari') ??
   "Update (10:56): Searched online for the 2008 missing children records in South Korea. Archived bulletins describe a woman seen carrying a bundled toddler near the rail overpass two days after the attack—and an irregular late birth filing in November 2008 tied to a former Old District household worker. Wangho's suspicion about that resident can't be dismissed anymore.";
 
 export const CH6_BABY_CASE_WANGHO_ADDENDUM =
@@ -954,21 +735,14 @@ export const CH6_BABY_CASE_WANGHO_ADDENDUM =
 export const CH6_BABY_CASE_SAFARI_ADDENDUM =
   '- Safari Archive & Reports (Ch. 6 · 10:56): Cold Case #GG-0814 + GGPD Field Report log a witness seeing a woman carry a crying toddler in a wool blanket near the rail overpass 420m from the scent trail, plus a delayed November 2008 home-birth filing under a relocated guardian who once worked domestic shifts in the Old District and returned this semester.';
 
-export const CH6_INSPECTOR_BROTHER_MAIL_SCRIPT: MailScriptedCompose = {
-  id: 'ch6-mail-kang-brother',
-  to: 'kang.minhyeok@ggpd.gov.kr',
-  subject: "Confidential: Secret Records on Wangho's Lost Brother",
-  time: '14:30',
-  body: `Inspector Kang,
-
-I was checking my notes about the 2008 case. Do you have any confidential or sealed precinct information about Wangho's lost brother? Specifically anything buried around late-2008 home-birth registrations, domestic workers in the Old District, or Geumjae's adoptive mother before she filed that restraining order today.
-
-I believe that if we dig deeper into the missing baby's history, we might uncover leads that point directly to the killer. On top of that, Wangho is in a really tough spot right now—as you probably already know, since he’s likely spoken to you about it—and he personally asked me to take another look into this.
-
-Waiting for your response before I make my next move.
-
-Lee Sanghyeok`,
-};
+export const CH6_INSPECTOR_BROTHER_MAIL_SCRIPT: MailScriptedCompose =
+  loadComposeMailById('ch6-mail-kang-brother') ?? {
+    id: 'ch6-mail-kang-brother',
+    to: 'kang.minhyeok@ggpd.gov.kr',
+    subject: "Confidential: Secret Records on Wangho's Lost Brother",
+    time: '14:30',
+    body: '',
+  };
 
 export const CH6_MINSEOK_IG_DM_INTRO_SCRIPT: ScriptedChatStep[] = [
   {
@@ -1022,67 +796,31 @@ export const CH6_HYUNJUN_MINSEOK_ADDRESS_SCRIPT: ScriptedChatStep[] = [
 ];
 
 export const CH6_JOURNAL_AFTER_KANG_HYUNJUN_ADDENDUM =
+  loadJournalAddendumById('ch6_kang_hyunjun') ??
   "Update (17:13): Checked Geumjae's socials—nothing useful, not even a photo of him. Sent an encrypted email to Inspector Kang asking if there were any sealed files on Wangho's brother, then liked two of Minseok's Instagram posts and sent him a polite DM explaining I was Minhyung's dormmate and had some things he left behind. Kang replied that neither he nor his colleagues have anything beyond published records, noted the woman at the station wanted a restraining order because Wangho kept following her family asking for a DNA test, and stressed our priority is identifying the killer. Two hours passed with still no reply from Minseok, so I asked Hyunjun where he lives—Seongnam Side-Street House off Seongnam-ro, shared with Jung Jihoon and Kim Hyukkyu. Heading over now to take Minhyung's things to him.";
 
 export const CH6_NOTE_AFTER_KANG_HYUNJUN_ADDENDUM =
   "- Ch. 6 Afternoon (17:13): Geumjae's X & Instagram have zero photos of him. Inspector Kang confirmed no sealed records exist on Wangho's brother beyond public files, noted Wangho has been following Geumjae's family demanding a DNA test, and reiterated our top priority is identifying the killer. Messaged Minseok politely on IG about Minhyung's belongings (no reply after 2 hours). Hyunjun confirmed Minseok lives at Seongnam Side-Street House off Seongnam-ro with Jung Jihoon and Kim Hyukkyu; going over now to drop off Minhyung's things.";
 
-export interface BlackScreenSubtitleBeat {
-  id: string;
-  kind: 'narration' | 'dialogue';
-  speaker?: string;
-  text: string;
-}
+export type { BlackScreenSubtitleBeat };
 
-export const CH6_KYU_DOORSTEP_SUBTITLES: BlackScreenSubtitleBeat[] = [
-  {
-    id: 'kyu-door-1',
-    kind: 'narration',
-    text: 'Arriving at the address Hyunjun gave him, Sanghyeok walks up to the front door carrying the box of Minhyung’s belongings. After a knock, the door cracks open—and Kim Hyukkyu is the one standing inside.',
-  },
-  {
-    id: 'kyu-door-2',
-    kind: 'dialogue',
-    speaker: 'Kyu (Kim Hyukkyu)',
-    text: '“Can I help you? I don’t accept boxes or anything else from strangers showing up at our door. Whatever you brought, take it back with you.”',
-  },
-  {
-    id: 'kyu-door-3',
-    kind: 'dialogue',
-    speaker: 'Lee Sanghyeok',
-    text: '“Wait—I’m Lee Sanghyeok. I was Lee Minhyung housemate. These are just personal things Minhyung left behind for Minseok.”',
-  },
-  {
-    id: 'kyu-door-4',
-    kind: 'dialogue',
-    speaker: 'Lee Sanghyeok',
-    text: '“If you’re uncomfortable with me coming to your house, that’s completely fine. Can you call him?”',
-  },
-  {
-    id: 'kyu-door-5',
-    kind: 'narration',
-    text: 'Kyu studies Sanghyeok carefully in silence',
-  },
-  {
-    id: 'kyu-door-6',
-    kind: 'dialogue',
-    speaker: 'Kyu (Kim Hyukkyu)',
-    text: '“You’re wasting your time. Minseok has been missing since yesterday.”',
-  },
-  {
-    id: 'kyu-door-7',
-    kind: 'dialogue',
-    speaker: 'Kyu (Kim Hyukkyu)',
-    text: '“We had an intense fight here, and I suspect he ran off with Kwanghee afterward. Truthfully... I don’t know where he is, or if he’s even coming back.”',
-  },
-  {
-    id: 'kyu-door-8',
-    kind: 'narration',
-    text: 'The door clicks shut once more, leaving Sanghyeok alone in the quiet side street as evening settles over Seongnam.',
-  },
-];
+export const CH6_KYU_DOORSTEP_NARRATION_MEMO: NarrationMemoItem =
+  loadNarrationMemo('narration-ch6-kyu-doorstep') ?? {
+    id: 'narration-ch6-kyu-doorstep',
+    chapter: 6,
+    title: 'Doorstep Confrontation with Kyu',
+    location: 'Seongnam Side-Street House',
+    dateTime: 'Mon, Oct 26 · 17:40',
+    summary:
+      "Sanghyeok brings Minhyung's box to Minseok's address and meets Kim Hyukkyu at the door, learning Minseok vanished after a fight.",
+    beats: [],
+  };
+
+export const CH6_KYU_DOORSTEP_SUBTITLES: BlackScreenSubtitleBeat[] =
+  CH6_KYU_DOORSTEP_NARRATION_MEMO.beats;
 
 export const CH6_JOURNAL_AFTER_KYU_ADDENDUM =
+  loadJournalAddendumById('ch6_kyu') ??
   'Update (17:45): Reached the Seongnam side-street house Hyunjun gave me, only for Kim Hyukkyu (Kyu) to answer the door. He refused to take anything from a stranger at first until I explained I was Minhyung’s dormmate, posed no danger, and offered to meet elsewhere at another time. Kyu then admitted Minseok has been missing since yesterday, he suspects Minseok fled with Kwanghee after an intense fight between them, and says he has no idea where Minseok is or whether he’ll ever come back.';
 
 export const CH6_WANGHO_NIGHT_SCRIPT: ScriptedChatStep[] = [
@@ -1168,6 +906,7 @@ export const CH6_WANGHO_NIGHT_SCRIPT: ScriptedChatStep[] = [
 ];
 
 export const CH6_JOURNAL_AFTER_WANGHO_NIGHT_ADDENDUM =
+  loadJournalAddendumById('ch6_wangho_night') ??
   "Update (22:08): Messaged Wangho back at 22:00 to tell him neither online records nor my police contacts turned up anything more about his brother, though I promised to do everything I can to persuade Geumjae into taking a DNA test just to give everyone peace of mind. Wangho opened up more than ever—admitting he feels lost, surprised I trusted him so fast, and grateful to finally speak freely with someone his own age without pressure or judgment. Turning in for the night now; there is still far too much left to uncover tomorrow.";
 
 export const CH7_MINSEOK_STATEMENT_RECORDING: VoiceRecordingItem =
@@ -1179,27 +918,107 @@ export const CH7_MINSEOK_STATEMENT_RECORDING: VoiceRecordingItem =
     lines: [],
   };
 
-export const CH7_SANGHYEOK_CLASS_REPLY_SCRIPT: MailScriptedCompose = {
-  id: 'ch7-mail-sanghyeok-class-reply',
-  to: 'kang.minhyeok@ggpd.gov.kr',
-  subject: 'Re: Urgent — Are you in class right now?',
-  time: '10:01',
-  body: `Inspector Kang,
-
-I'm sitting at the back of my morning lecture hall right now. I'll get off this class soon.
-
-Send Minseok's statement audio over immediately.
-
-Lee Sanghyeok`,
+const EMAIL_RECORDINGS_MAP: Record<string, VoiceRecordingItem> = {
+  chapter7_minseok_statement: CH7_MINSEOK_STATEMENT_RECORDING,
+  chapter3_living_room: LIVING_ROOM_RECORDING_SCRIPT,
+  chapter5_bistro: CH5_BISTRO_RECORDING_SCRIPT,
 };
 
-export const CH7_JOURNAL_ENTRY: JournalEntry = {
-  id: 'j7',
-  title: "Day 07 — The Survivor's Voice",
-  body: "At 10:00 AM during class, Inspector Kang emailed asking if I was in class, then sent over Ryu Minseok's recorded precinct testimony. Minseok returned alive on foot early this morning after wandering lost in the woods since Sunday night. According to his statement, a violent fight erupted Sunday evening when Kyu came home and found Kwanghee with Jaehyuk—both Kyu and Jaehyuk fought with Kwanghee, Kyu kicked him out, Jihoon followed Jaehyuk outside, and Kyu never slept at home. Around 10 p.m., the masked Rabbit abducted Minseok from the house and dragged him to an abandoned building on the outskirts of town. Kwanghee showed up looking for him (likely lured by the killer), only for the Rabbit—speaking with a raspy, possibly voice-changed voice—to taunt him about burn scars caused by Kwanghee's family and call him just like his father. Minseok freed one wrist, knocked the revolver loose, and threw it to Kwanghee, but Kwanghee yelled for him to run instead of shooting right away. As Minseok fled, six shots echoed behind him and only the Rabbit silhouette remained standing. At the end of the tape, an investigative agent questioned Minseok suspiciously—pressing him on whether Kwanghee is truly dead and demanding the house's address, which Minseok only knew lies at the very edge of town past the road to the next city—before the recording cut off abruptly.",
-  date: 'Tuesday, Oct 27',
-  mood: 'Shaken',
-};
+const resolveEmailRecording = (recordingId: string) =>
+  EMAIL_RECORDINGS_MAP[recordingId];
+
+export const CH4_NEW_OFFICER_MAIL: MailItem =
+  loadEmailById('ch4-new-officer-mail', resolveEmailRecording) ?? {
+    id: 'ch4-new-officer-mail',
+    from: 'Inspector Kang Minhyeok · GGPD',
+    email: 'kang.minhyeok@ggpd.gov.kr',
+    subject: 'Case Handover: Gyeong-gwan Task Force Reassignment',
+    preview: '',
+    body: '',
+    time: '14:16',
+    unread: true,
+  };
+
+export const CH5_INSPECTOR_WANGHO_MAIL: MailItem =
+  loadEmailById('ch5-wangho-mail', resolveEmailRecording) ?? {
+    id: 'ch5-wangho-mail',
+    from: 'Inspector Kang Minhyeok · GGPD',
+    email: 'kang.minhyeok@ggpd.gov.kr',
+    subject: 'Protected Contact: Han Wangho',
+    preview: '',
+    body: '',
+    time: '16:40',
+    unread: true,
+  };
+
+export const CH6_INSPECTOR_KANG_REPLY_MAIL: MailItem =
+  loadEmailById('ch6-kang-reply-mail', resolveEmailRecording) ?? {
+    id: 'ch6-kang-reply-mail',
+    from: 'Inspector Kang Minhyeok · GGPD',
+    email: 'kang.minhyeok@ggpd.gov.kr',
+    subject: "Re: Confidential: Secret Records on Wangho's Lost Brother",
+    preview: '',
+    body: '',
+    time: '15:10',
+    unread: true,
+  };
+
+export const CH7_KANG_CLASS_CHECK_MAIL: MailItem =
+  loadEmailById('ch7-kang-class-check-mail', resolveEmailRecording) ?? {
+    id: 'ch7-kang-class-check-mail',
+    from: 'Inspector Kang Minhyeok · GGPD',
+    email: 'kang.minhyeok@ggpd.gov.kr',
+    subject: 'Urgent — Are you in class right now?',
+    preview: 'Are you in class right now?',
+    body: '',
+    time: '10:00',
+    unread: true,
+    quickReplyLabel: 'Reply',
+  };
+
+export const CH7_KANG_MINSEOK_AUDIO_MAIL: MailItem =
+  loadEmailById('ch7-kang-minseok-audio-mail', resolveEmailRecording) ?? {
+    id: 'ch7-kang-minseok-audio-mail',
+    from: 'Inspector Kang Minhyeok · GGPD',
+    email: 'kang.minhyeok@ggpd.gov.kr',
+    subject: "Voice File: Ryu Minseok's Official Statement",
+    preview: '',
+    body: '',
+    time: '10:02',
+    unread: true,
+    audioAttachment: CH7_MINSEOK_STATEMENT_RECORDING,
+  };
+
+export const CH7_KANG_NIGHT_SUMMONS_MAIL: MailItem =
+  loadEmailById('ch7-kang-night-summons-mail', resolveEmailRecording) ?? {
+    id: 'ch7-kang-night-summons-mail',
+    from: 'Inspector Kang Minhyeok · GGPD',
+    email: 'kang.minhyeok@ggpd.gov.kr',
+    subject: 'CONFIDENTIAL — Precinct Meet Tonight (Escort Inbound)',
+    preview:
+      "Meet me at the precinct tonight. An unmarked unit will escort you in—we pulled the McDonald's and nearby CCTV and caught suspect movement.",
+    body: '',
+    time: '19:56',
+    unread: true,
+  };
+
+export const CH7_SANGHYEOK_CLASS_REPLY_SCRIPT: MailScriptedCompose =
+  loadComposeMailById('ch7-mail-sanghyeok-class-reply') ?? {
+    id: 'ch7-mail-sanghyeok-class-reply',
+    to: 'kang.minhyeok@ggpd.gov.kr',
+    subject: 'Re: Urgent — Are you in class right now?',
+    time: '10:01',
+    body: '',
+  };
+
+export const CH7_JOURNAL_ENTRY: JournalEntry =
+  loadJournalEntryById('j7') ?? {
+    id: 'j7',
+    title: "Day 07 — The Survivor's Voice",
+    body: "At 10:00 AM during class, Inspector Kang emailed asking if I was in class, then sent over Ryu Minseok's recorded precinct testimony. Minseok returned alive on foot early this morning after wandering lost in the woods since Sunday night. According to his statement, a violent fight erupted Sunday evening when Kyu came home and found Kwanghee with Jaehyuk—both Kyu and Jaehyuk fought with Kwanghee, Kyu kicked him out, Jihoon followed Jaehyuk outside, and Kyu never slept at home. Around 10 p.m., the masked Rabbit abducted Minseok from the house and dragged him to an abandoned building on the outskirts of town. Kwanghee showed up looking for him (likely lured by the killer), only for the Rabbit—speaking with a raspy, possibly voice-changed voice—to taunt him about burn scars caused by Kwanghee's family and call him just like his father. Minseok freed one wrist, knocked the revolver loose, and threw it to Kwanghee, but Kwanghee yelled for him to run instead of shooting right away. As Minseok fled, six shots echoed behind him and only the Rabbit silhouette remained standing. At the end of the tape, an investigative agent questioned Minseok suspiciously—pressing him on whether Kwanghee is truly dead and demanding the house's address, which Minseok only knew lies at the very edge of town past the road to the next city—before the recording cut off abruptly.",
+    date: 'Tuesday, Oct 27',
+    mood: 'Shaken',
+  };
 
 export const CH7_MINSEOK_IG_DM_OPENING: DirectMessageItem[] = [
   {
@@ -1233,14 +1052,14 @@ export const CH7_MINSEOK_IG_DM_SCRIPT: ScriptedChatStep[] = [
     id: 'ms-ch7-2',
     sender: 'them',
     time: '16:03',
-    delayMs: 3600,
+    delayMs: 7200,
     text: "He really could be a showoff sometimes, yeah... thank you for saying that. It feels good hearing someone talk about him like he was still just himself.",
   },
   {
     id: 'ms-ch7-3',
     sender: 'them',
     time: '16:03',
-    delayMs: 3800,
+    delayMs: 7600,
     text: "I'm just terrified right now, Sanghyeok. I had to go down to the police station earlier today, and instead of just helping me, the officers actually started suspecting me.",
   },
   {
@@ -1253,28 +1072,28 @@ export const CH7_MINSEOK_IG_DM_SCRIPT: ScriptedChatStep[] = [
     id: 'ms-ch7-5',
     sender: 'them',
     time: '16:05',
-    delayMs: 3600,
+    delayMs: 7000,
     text: "I shouldn't even be talking about it, honestly... I hesitated all afternoon, but it's probably going to hit the news in a few hours anyway.",
   },
   {
     id: 'ms-ch7-6',
     sender: 'them',
     time: '16:05',
-    delayMs: 4200,
+    delayMs: 8200,
     text: "I was kidnapped by the killer, Sanghyeok. He took me out to some ruined house, and he murdered Kwanghee right in front of me.",
   },
   {
     id: 'ms-ch7-7',
     sender: 'them',
     time: '16:06',
-    delayMs: 4300,
+    delayMs: 9200,
     text: "I escaped and spent the whole night lost in the woods... bruised, freezing, completely hurt. I walked more than 20 km on foot thinking I was going to die out there in those trees before I finally stumbled onto the road and kept walking all the way back toward town.",
   },
   {
     id: 'ms-ch7-8',
     sender: 'them',
     time: '16:06',
-    delayMs: 3800,
+    delayMs: 7600,
     text: "I ran as far as I possibly could because I was so terrified of getting anywhere near the house or the city while the killer might still be waiting there.",
   },
   {
@@ -1287,14 +1106,14 @@ export const CH7_MINSEOK_IG_DM_SCRIPT: ScriptedChatStep[] = [
     id: 'ms-ch7-10',
     sender: 'them',
     time: '16:08',
-    delayMs: 3600,
+    delayMs: 7000,
     text: "Thank you... seriously, just hearing someone believe me without interrogating me helps more than you know.",
   },
   {
     id: 'ms-ch7-11',
     sender: 'them',
     time: '16:08',
-    delayMs: 4000,
+    delayMs: 8600,
     text: "I just don't feel safe at home anymore. The killer came right into our house... I mean, I know I'm the one who opened the door, I trusted way too easily. I'm really, really scared to stay in this city, and the worst part is we aren't even allowed to leave.",
   },
   {
@@ -1307,13 +1126,217 @@ export const CH7_MINSEOK_IG_DM_SCRIPT: ScriptedChatStep[] = [
     id: 'ms-ch7-13',
     sender: 'them',
     time: '16:10',
-    delayMs: 3400,
+    delayMs: 6800,
     text: "I appreciate your honesty more than empty promises. Thank you, Sanghyeok... let me pull myself together and text you once I know what I'm going to do tonight.",
   },
 ];
 
 export const CH7_JOURNAL_AFTER_MINSEOK_DM_ADDENDUM =
-  "Update (16:10): Checked Kyu's furious posts alongside Siwoo's and Jihoon's unsettling remarks on X, then Minseok finally replied to my Instagram DM at 16:00. Shaken and afraid to return home with police suspecting him and the others, he confirmed he still wants Minhyung's belongings. Playing along as though I hadn't heard Kang's recording, I listened as Minseok opened up about the abduction, Kwanghee's murder, walking over 20 km injured through the woods, and fearing the killer inside his own home. Offered to let him stay with me if it helps, without lying that anywhere in Gyeong-gwan is safe.";
+  loadJournalAddendumById('ch7_minseok_dm') ??
+  "Update (16:10): Checked Kyu's furious posts alongside Jihoon's unsettling remarks on X, plus Jihoon's Sunday night food-stop story with Suhwan and Siwoo's 4:00 AM Monday gas station story tagging Dohyeon on Instagram, then Minseok finally replied to my Instagram DM at 16:00. Shaken and afraid to return home with police suspecting him and the others, he confirmed he still wants Minhyung's belongings. Playing along as though I hadn't heard Kang's recording, I listened as Minseok opened up about the abduction, Kwanghee's disappearance, walking over 20 km injured through the woods, and fearing the killer inside his own home. Offered to let him stay with me if it helps, without lying that anywhere in Gyeong-gwan is safe.";
+
+export const CH7_KANG_REPORT_MAIL_SCRIPT: MailScriptedCompose =
+  loadComposeMailById('ch7-mail-kang-report') ?? {
+    id: 'ch7-mail-kang-report',
+    to: 'kang.minhyeok@ggpd.gov.kr',
+    subject: 'Follow-up: Minseok Statement, Social Media & Verification Requests',
+    time: '16:12',
+    body: '',
+  };
+
+export const CH7_JOURNAL_AFTER_KANG_REPORT_ADDENDUM =
+  loadJournalAddendumById('ch7_kang_report') ??
+  "Update (16:12): After talking with Minseok and returning to my thoughts, I emailed Inspector Kang to report what I found—Jihoon allegedly being at McDonald's with Suhwan on Sunday night, and Son Siwoo being out with Park Dohyeon at 4:00 AM Monday. I asked Kang to check whether Kyu was at the hospital even though Minseok said he had just returned from his shift, and to pull the McDonald's security camera footage to verify when Jihoon arrived and left.";
+
+export const CH7_WANGHO_URGENT_OPENING: WhatsAppMessage[] = [
+  {
+    id: 'ch7-wh-urgent-1',
+    sender: 'them',
+    time: '16:14',
+    text: "Sanghyeok, sorry for messaging out of nowhere—it's urgent.",
+  },
+  {
+    id: 'ch7-wh-urgent-2',
+    sender: 'them',
+    time: '16:14',
+    text: 'Geumjae just showed up here at my house. He said he agreed to take the DNA test, but it has to be kept completely hidden from his mother.',
+  },
+];
+
+export const CH7_WANGHO_URGENT_SCRIPT: ScriptedChatStep[] = [
+  {
+    id: 'ch7-wh-urgent-step-1',
+    sender: 'me',
+    time: '16:15',
+    text: 'Wait, seriously? Do you need any help with that...?',
+  },
+  {
+    id: 'ch7-wh-urgent-step-2',
+    sender: 'them',
+    time: '16:15',
+    delayMs: 3000,
+    text: "I honestly don't even know...",
+  },
+  {
+    id: 'ch7-wh-urgent-step-3',
+    sender: 'them',
+    time: '16:16',
+    delayMs: 3600,
+    text: "I'm terrified that woman is going to find out and come here to make a huge scene.",
+  },
+  {
+    id: 'ch7-wh-urgent-step-4',
+    sender: 'me',
+    time: '16:16',
+    text: "I'll come down to the hospital and wait there with you. Which clinic are you taking him to?",
+  },
+  {
+    id: 'ch7-wh-urgent-step-5',
+    sender: 'them',
+    time: '16:17',
+    delayMs: 3200,
+    text: 'Thank you so much, Sanghyeok... seriously, just hearing that takes a huge weight off.',
+  },
+  {
+    id: 'ch7-wh-urgent-step-6',
+    sender: 'them',
+    time: '16:17',
+    delayMs: 3600,
+    text: "I just don't know how long the lab paperwork and test are going to take, and I really don't want to waste your afternoon making you wait around.",
+  },
+  {
+    id: 'ch7-wh-urgent-step-7',
+    sender: 'me',
+    time: '16:18',
+    text: "You're not wasting my time at all—I want to help you however I can. At this point, getting to the bottom of this has become a personal priority for me too.",
+  },
+  {
+    id: 'ch7-wh-urgent-step-8',
+    sender: 'me',
+    time: '16:18',
+    text: "And if Geumjae's mother does show up, I can try talking to her quietly and defusing things before she causes any scene. Send me the wing—I'm already on my way.",
+  },
+  {
+    id: 'ch7-wh-urgent-step-9',
+    sender: 'them',
+    time: '16:19',
+    delayMs: 3000,
+    text: "We're heading to the outpatient diagnostic wing at Gyeong-gwan General Hospital. Thank you again, Sanghyeok... see you soon.",
+  },
+];
+
+export const CH7_JOURNAL_AFTER_WANGHO_URGENT_ADDENDUM =
+  loadJournalAddendumById('ch7_wangho_urgent') ??
+  "Update (16:19): Right after I emailed Inspector Kang, Wangho sent an urgent message—Geumjae unexpectedly showed up at his house and agreed to take the DNA test, on the condition that it stays completely secret from his mother. Wangho was anxious about her finding out and causing a scene, so I told him I'd meet him at the hospital and wait with him. Even though he thanked me and worried about wasting my time, I made sure he knew I want to help however I can—finding the truth behind 2008 has become personal to me too, and if the woman shows up, I can try talking her down quietly without making a scene.";
+
+export const CH7_HOSPITAL_NARRATION_MEMO: NarrationMemoItem =
+  loadNarrationMemo('narration-ch7-hospital-observation') ?? {
+    id: 'narration-ch7-hospital-observation',
+    chapter: 7,
+    title: 'Hospital Hallway',
+    location: 'Gyeong-gwan General Hospital',
+    dateTime: 'Tue, Oct 27 · 19:00',
+    summary:
+      "Waiting outside Geumjae's blood draw room with Wangho, Sanghyeok spots known suspects.",
+    beats: [],
+  };
+
+export const CH7_HOSPITAL_SUBTITLES: BlackScreenSubtitleBeat[] =
+  CH7_HOSPITAL_NARRATION_MEMO.beats;
+
+export const CH7_HOSPITAL_POCKET_NOTE: NoteItem = {
+  id: 'note-ch7-hospital-pocket',
+  title: 'Pocket Note — General Hospital (19:05)',
+  updatedAt: 'Oct 27 · 19:10',
+  body: `LIVE OBSERVATIONS (TYPED FROM COAT POCKET):
+- Location: Gyeong-gwan General Hospital (Outpatient Diagnostic / ER Transition)
+- Time: 19:00
+- Wooje (@wooje_z): Spotted near outpatient coffee machine, hood up, hunched behind brochure pillar acting like a lookout or tailing Wangho. Wearing an extremely expensive limited-edition designer sports jacket with specific sleeve embroidery. Left through the automatic glass doors right before draw finished.
+- Son Siwoo (@sihaos): In ER pharmacy side queue—agitated, glancing over shoulder, tapping foot. Tried to fill a controlled medication using a crumpled prescription missing a required signature and messy cash (wrinkled bills + loose coins, strange for someone in his rich circle). Clerk refused; Siwoo argued aggressively, grabbed slip back before security arrived, bumped straight past me without looking back.`,
+};
+
+export const CH7_JOURNAL_AFTER_HOSPITAL_ADDENDUM =
+  loadJournalAddendumById('ch7_hospital') ??
+  "Update (19:10): Met Wangho outside the blood draw room at Gyeong-gwan General Hospital at 19:00 while Geumjae went inside for the DNA test. Keeping watch near the glass doors, I caught Wooje lurking behind an outpatient brochure pillar with his hood up in a limited-edition embroidered designer jacket—either tailing Wangho or acting as a lookout. Moving casually toward the water dispenser to avoid tipping him off, I also spotted Son Siwoo at the ER pharmacy desperately trying to push through an unsigned controlled-medication prescription with crumpled bills and loose change before bolting past me prior to security arriving. Stayed calm to reassure Wangho while logging both sightings into a pocket note as Wooje slipped out the automatic doors.";
+
+export const CH7_WANGHO_NIGHT_OPENING: WhatsAppMessage[] = [
+  {
+    id: 'ch7-wh-night-1',
+    sender: 'them',
+    time: '19:45',
+    text: 'Made it back safely, hyung. Just wanted to thank you again for coming down to the hospital and waiting there with me.',
+  },
+  {
+    id: 'ch7-wh-night-2',
+    sender: 'them',
+    time: '19:45',
+    text: "Geumjae got back home without his mother suspecting a thing. The only thing is they didn't tell us exactly when the test result is going to come out...",
+  },
+];
+
+export const CH7_WANGHO_NIGHT_SCRIPT: ScriptedChatStep[] = [
+  {
+    id: 'ch7-wh-night-step-1',
+    sender: 'me',
+    time: '19:46',
+    text: "Don't worry too much about that. DNA tests and lab panels usually take a few days to come back anyway—try not to let it keep you on edge tonight.",
+  },
+  {
+    id: 'ch7-wh-night-step-2',
+    sender: 'them',
+    time: '19:47',
+    delayMs: 3200,
+    text: 'You always know how to calm me down right when my head starts spinning...',
+  },
+  {
+    id: 'ch7-wh-night-step-3',
+    sender: 'them',
+    time: '19:47',
+    delayMs: 3600,
+    text: 'Honestly, having you standing there next to me in that hallway made the whole night feel way less suffocating. Even with everything falling apart around us, being close to you feels strangely safe.',
+  },
+  {
+    id: 'ch7-wh-night-step-4',
+    sender: 'me',
+    time: '19:48',
+    text: "I'm glad I was there with you too, Wangho. Whenever you need someone watching your back, just call me.",
+  },
+  {
+    id: 'ch7-wh-night-step-5',
+    sender: 'them',
+    time: '19:49',
+    delayMs: 3400,
+    text: "Careful saying things like that so easily... I'm really going to start looking forward to seeing you more than I probably should.",
+  },
+  {
+    id: 'ch7-wh-night-step-6',
+    sender: 'them',
+    time: '19:49',
+    delayMs: 3200,
+    text: "Anyway, I should head out now—I'm going out to game with Wooje for a bit to clear my head. Let's talk tomorrow, okay?",
+  },
+  {
+    id: 'ch7-wh-night-step-7',
+    sender: 'me',
+    time: '19:50',
+    text: 'Alright. Have a good night, get home safe, and message me tomorrow.',
+  },
+  {
+    id: 'ch7-wh-night-step-8',
+    sender: 'them',
+    time: '19:51',
+    delayMs: 2800,
+    text: 'Good night, Sanghyeok. Talk tomorrow.',
+  },
+];
+
+export const CH7_JOURNAL_AFTER_WANGHO_NIGHT_ADDENDUM =
+  loadJournalAddendumById('ch7_wangho_night') ??
+  "Update (19:51): Returned to Dorm 304 after the hospital. Wangho texted thanking me for coming and worried over not knowing when Geumjae's DNA results would come out; I told him lab matches can take a few days and urged him not to stress tonight. For a few moments that quiet closeness between us crept back in again before he said he was heading out to game with Wooje and we promised to talk tomorrow. Still—I can't shake what Wooje was actually doing lurking in that hospital hallway earlier, even if Wangho told me not to suspect him.";
+
+export const CH7_JOURNAL_AFTER_KANG_NIGHT_ADDENDUM =
+  loadJournalAddendumById('ch7_kang_night') ??
+  "Update (19:56): Inspector Kang just sent a confidential email ordering me to meet him at precinct headquarters tonight—sending an unmarked unit to escort me quietly so nobody catches us together. They pulled the McDonald's security cameras along with CCTV from several nearby establishments and caught clear suspect movement. Heavy work ahead before dawn.";
 
 const CALL_LOGS_BY_CHAPTER: { chapter: number; log: CallLogItem }[] = [
   {
@@ -1656,6 +1679,17 @@ const BASE_CHARACTER_ACCOUNTS: CharacterAccount[] = [
     followers: '648',
     following: '304',
     avatarPalette: ['#0ea5e9', '#1e3a8a'],
+  },
+  {
+    id: 'twinskulls',
+    name: 'TwinSkulls Crime',
+    xHandle: '@TwinSkullsLive',
+    igHandle: 'twinskulls.live',
+    bio: 'Two hosts, zero filters. Breaking cold cases, live trials & leaked crime tea on YouTube 🎙️💀 Business: twinskullsmedia@gmail.com',
+    followers: '684.5K',
+    following: '312',
+    verified: true,
+    avatarPalette: ['#ea580c', '#09090b'],
   },
 ];
 

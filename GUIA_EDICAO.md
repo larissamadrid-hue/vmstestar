@@ -1,4 +1,4 @@
-# Guia de Edição de Conteúdo — Emails, Journal e Notícias (News)
+# Guia de Edição de Conteúdo — E-mails, Journal, Notícias e Narrações
 
 Este guia mostra exatamente onde cada conteúdo fica salvo no projeto e como editar ou adicionar novos itens.
 
@@ -6,123 +6,62 @@ Este guia mostra exatamente onde cada conteúdo fica salvo no projeto e como edi
 
 ## 1. Emails (`Mail`)
 
-Os emails ficam em dois lugares:
+Todos os e-mails (iniciais, recebidos por capítulo e e-mails digitados automaticamente pelo Sanghyeok) agora ficam em arquivos `.txt` individuais dentro de:
+- **Pasta:** `src/assets/emails/`
+- **Guia detalhado:** `src/assets/emails/README.txt`
 
-### A) Emails iniciais (disponíveis desde o começo)
-- **Arquivo:** `src/data/initialData.ts`
-- **Constante:** `INITIAL_MAILS`
+Arquivos principais:
+- `e1_enrollment.txt` e `e2_safety_advisory.txt` (`category: initial` — caixa inicial)
+- `ch4_new_officer.txt`, `ch5_wangho_mail.txt`, `ch6_kang_reply.txt`, `ch7_kang_class_check.txt`, `ch7_kang_minseok_audio.txt`
+- `ch6_compose_kang_brother.txt`, `ch7_compose_class_reply.txt`, `ch7_compose_kang_report.txt` (cenas em que o Sanghyeok digita automaticamente)
 
-Para **editar** um email existente ou **adicionar** um novo na lista:
-```ts
-{
-  id: 'e3', // ID único
-  from: 'Nome do Remetente',
-  email: 'remetente@dominio.com',
-  subject: 'Assunto do email',
-  preview: 'Texto curto exibido na prévia da caixa de entrada.',
-  body: `Corpo completo do email.
-
-Você pode quebrar linhas normalmente aqui dentro.`,
-  time: '09:30',
-  unread: true, // true = aparece como não lido; false = já lido
-}
-```
-
-### B) Emails disparados por eventos/capítulos (ex.: Capítulo 4 e Capítulo 5)
-- **Arquivo:** `src/App.tsx`
-- **Constantes:**
-  - `CH4_NEW_OFFICER_MAIL` e `CH4_NEW_OFFICER_MAIL_NOTIFICATION` (email da troca de comando no Cap. 4)
-  - `CH5_INSPECTOR_WANGHO_MAIL` e `CH5_INSPECTOR_WANGHO_MAIL_NOTIFICATION` (email sobre Han Wangho no Cap. 5)
-
-Para **editar** o texto desses emails, altere `subject`, `preview`, `body`, `from` ou `time` diretamente nessas constantes em `src/App.tsx`.
-
-Para **disparar um novo email dinâmico** em um momento específico da história:
-1. Crie a constante do email (`MailItem`) e da notificação (`PushNotification` com `app: 'mail'` e `targetApp: 'mail'`) no topo de `src/App.tsx`.
-2. Quando o evento acontecer, adicione na lista de emails e notificações:
-   ```ts
-   setMails((prev) => [MEU_NOVO_EMAIL, ...prev]);
-   setLockNotifications((prev) => [MINHA_NOTIF_EMAIL, ...prev]);
-   setBannerNotifications((prev) => [MINHA_NOTIF_EMAIL, ...prev].slice(0, 2));
-   ```
+Para editar qualquer e-mail, abra o arquivo `.txt` correspondente e modifique `subject:`, `preview:`, `time:` ou `body:` (mantenha o campo `id:` igual ao original para não quebrar os gatilhos).
 
 ---
 
 ## 2. Journal (`Diário de Lee Sanghyeok`)
 
-- **Arquivo:** `src/data/initialData.ts`
+Todas as entradas do diário de Sanghyeok agora ficam em arquivos `.txt` individuais dentro de:
+- **Pasta:** `src/assets/journals/`
+- **Guia detalhado:** `src/assets/journals/README.txt`
 
-### A) Entradas fixas de cada capítulo
-- **Constante:** `JOURNAL_BY_CHAPTER`
-- Cada objeto define `chapter` (em qual capítulo aparece e nos seguintes) e `entry`:
-```ts
-{
-  chapter: 3,
-  entry: {
-    id: 'j3',
-    title: 'Day 03 — Título da entrada',
-    body: 'Texto completo da entrada do diário...',
-    date: 'Saturday, Oct 24',
-    mood: 'Tense', // ex.: 'Focused', 'Alert', 'Tense', 'Urgent', 'Cautious'
-  },
-}
-```
-> **Observação:** `JOURNAL_BY_CHAPTER` fica em ordem decrescente (do capítulo mais novo para o mais antigo) para que a entrada mais recente apareça no topo do app.
+### A) Entradas base de cada capítulo
+- `chapter1.txt` até `chapter7.txt`
+  - Campos: `id:`, `chapter:`, `title:`, `date:`, `mood:` e `body:`
+  - `chapter5.txt` inclui também `prefilledText:` e `typedText:` para a animação do Sanghyeok digitando no início do Capítulo 5.
 
-### B) Cena automática de escrita do Journal (ex.: abertura do Capítulo 5)
-- **Constante:** `CH5_JOURNAL_SCRIPT` (em `src/data/initialData.ts`)
-```ts
-export const CH5_JOURNAL_SCRIPT: JournalScriptedIntro = {
-  id: 'j5',
-  title: 'Day 05 — Weighing the Offer',
-  mood: 'Cautious',
-  date: 'Sunday, Oct 25',
-  prefilledText: 'Metade do texto que já aparece escrita quando a tela abre... ',
-  typedText: 'Segunda metade que o Sanghyeok digita ao vivo na tela.',
-};
-```
-- **Bloqueio de edição (`readOnly`):** em `src/App.tsx`, dentro de `<JournalApp readOnly={selectedChapter === 5} ... />`. Se quiser bloquear ou liberar a escrita manual em outros capítulos, basta ajustar essa condição.
+### B) Atualizações da história adicionadas durante o dia (`addendums`)
+- `addendums.txt`
+  - Contém as notas de atualizações anexadas ao diário nos capítulos 6 e 7 (como investigações do Wangho, ligações, hospital e encontros), cada uma identificada por seu `id:` e `text:`.
 
 ---
 
 ## 3. News (`Notícias` no Google / Safari)
 
-### A) Texto e seções das notícias
-- **Arquivo:** `src/data/initialData.ts`
-- **Constante:** `NEWS_ARTICLES`
+Todas as matérias e boletins agora ficam em arquivos `.txt` individuais dentro de:
+- **Pasta:** `src/assets/news/`
+- **Guia detalhado:** `src/assets/news/README.txt`
 
-Cada notícia tem este formato:
-```ts
-{
-  id: 'minha-nova-noticia', // ID único usado nas abas e notificações
-  source: 'gyeonggwan-herald.kr · Breaking Crime',
-  headline: 'MANCHETE PRINCIPAL EM DESTAQUE',
-  byline: 'By Kim K. · Gyeong-gwan Crime Desk',
-  sections: [
-    {
-      heading: '', // vazio para os primeiros parágrafos, ou um subtítulo em maiúsculas
-      paragraphs: [
-        'Primeiro parágrafo da matéria...',
-        'Segundo parágrafo da matéria...',
-      ],
-    },
-    {
-      heading: 'SUBTÍTULO DA SEGUNDA SEÇÃO',
-      paragraphs: [
-        'Parágrafos da segunda seção...',
-      ],
-    },
-  ],
-}
-```
+Arquivos:
+- `01_allstar_2008.txt` até `10_univ_campus_safety.txt`
 
-### B) Nome da aba e liberação por capítulo
-1. **Título da aba no navegador:** em `src/App.tsx`, atualize a função `getArticleTabTitle(articleId)` para retornar o título curto da sua nova notícia.
-2. **Filtro de desbloqueio:** em `src/components/apps/SocialAndDockApps.tsx` (dentro de `SafariApp`), adicione uma prop/regra em `availableArticles`:
-   ```ts
-   if (a.id === 'minha-nova-noticia') return unlockedMinhaNoticia;
-   ```
-   E em `src/App.tsx`, passe `postedNewsIds.includes('minha-nova-noticia')` para o `<SafariApp />` e inclua `'minha-nova-noticia'` em `setPostedNewsIds([...])` no capítulo ou gatilho desejado.
-3. **Popup / Notificação de Breaking News:**
-   - Para disparar **alerta de emergência + notificação**, basta adicionar o `id` da notícia em `postedNewsIds`.
-   - Para abrir um **popup na tela** (como os dos Capítulos 3 e 4), crie um estado e modal seguindo o mesmo padrão de `ch3NewsPopupOpen` / `ch4NewsPopupOpen` em `src/App.tsx`.
-   - Se quiser que algo aconteça quando o jogador **scrollar a notícia até o final**, adicione o `id` da notícia dentro da função `handleReachArticleBottom(articleId)` em `src/App.tsx`.
+Para editar qualquer notícia, abra o `.txt` desejado e altere `source:`, `headline:`, `byline:` ou as seções separadas por `---` (`heading:` e `text:`, separando parágrafos com uma linha em branco).
+
+Para liberar uma **nova notícia** no navegador:
+1. Adicione o novo `.txt` em `src/assets/news/` com um `id:` único.
+2. Em `src/App.tsx`, atualize `getArticleTabTitle(articleId)` e adicione a regra de desbloqueio em `SafariApp` (`src/components/apps/SocialAndDockApps.tsx`) / `postedNewsIds` (`src/App.tsx`).
+
+---
+
+## 4. Narrações (`App Narrations` e Telas Pretas Cinematográficas)
+
+Todas as cenas de narração ficam em arquivos `.txt` dentro de:
+- **Pasta:** `src/assets/narrations/`
+- **Guia detalhado:** `src/assets/narrations/README.txt`
+
+Arquivos:
+- `chapter6_kyu_doorstep.txt` (`id: narration-ch6-kyu-doorstep`)
+- `chapter7_hospital_observation.txt` (`id: narration-ch7-hospital-observation`)
+
+Qualquer edição em um `.txt` dessa pasta atualiza automaticamente tanto as legendas da cena cinematográfica quanto o memo salvo no app **Narrations**.
+

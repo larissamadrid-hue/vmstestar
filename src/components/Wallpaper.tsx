@@ -1,5 +1,6 @@
 import React from 'react';
 import { WallpaperId } from '../types/phone';
+import { resolveAssetUrl } from '../utils/assets';
 
 interface WallpaperProps {
   wallpaper: WallpaperId;
@@ -15,7 +16,7 @@ export const Wallpaper: React.FC<WallpaperProps> = ({ wallpaper, blurred = false
         }`}
       >
         <img
-          src="/assets/aistudio/d72e116be9b7c2808b6d0d6d91abae69_63db10f0.jpg"
+          src={resolveAssetUrl('/assets/aistudio/d72e116be9b7c2808b6d0d6d91abae69_63db10f0.jpg')}
           alt="Gyeong-gwan Night Street Wallpaper"
           className="h-full w-full object-cover"
         />

@@ -19,6 +19,7 @@ import {
   Mail,
   MessageCircle,
   MoreHorizontal,
+  MoreVertical,
   Pencil,
   Phone,
   PhoneIncoming,
@@ -54,6 +55,36 @@ const SORTED_CHARACTER_ACCOUNTS = [...CHARACTER_ACCOUNTS].sort((a, b) => {
   if (b.id === 'sanghyeok') return 1;
   return 0;
 });
+
+const isVerifiedAccount = (accountId: string): boolean =>
+  CHARACTER_ACCOUNTS.some((a) => a.id === accountId && Boolean(a.verified));
+
+const formatSocialCount = (value: number): string => {
+  if (value >= 10000) {
+    return `${(value / 1000).toFixed(1).replace(/\.0$/, '')}K`;
+  }
+  if (value >= 1000) {
+    return value.toLocaleString('en-US');
+  }
+  return String(value);
+};
+
+const VerifiedBadge: React.FC<{ className?: string }> = ({ className = 'h-[14px] w-[14px]' }) => (
+  <svg
+    viewBox="0 0 24 24"
+    aria-label="Verified account"
+    className={`inline-block shrink-0 ${className}`}
+  >
+    <path
+      fill="#1d9bf0"
+      d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34z"
+    />
+    <path
+      fill="#ffffff"
+      d="M10.54 16.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"
+    />
+  </svg>
+);
 
 /* ---------------- 9. X (TWITTER) ---------------- */
 const X_FOLLOWING_IDS = new Set([
@@ -165,11 +196,16 @@ export const XApp: React.FC<{
 
   const renderPostCard = (post: SocialPost) => {
     const commentCount = post.comments?.length ?? 0;
+    const isVerified = isVerifiedAccount(post.accountId);
     return (
       <div
         key={post.id}
         onClick={() => setSelectedPostId(post.id)}
-        className="cursor-pointer px-4 py-3 transition-colors hover:bg-zinc-50/80"
+        className={`cursor-pointer px-4 py-3 transition-colors ${
+          isVerified
+            ? 'border-l-2 border-l-[#1d9bf0] bg-sky-50/35 hover:bg-sky-50/55'
+            : 'hover:bg-zinc-50/80'
+        }`}
       >
         <div className="flex items-start gap-2.5">
           <button
@@ -198,6 +234,7 @@ export const XApp: React.FC<{
                 <span className="truncate font-bold text-[#0f1419]">
                   {post.author}
                 </span>
+                {isVerified && <VerifiedBadge />}
                 <span className="truncate text-[12.5px] text-[#536471]">
                   {post.handle}
                 </span>
@@ -249,7 +286,7 @@ export const XApp: React.FC<{
                 className="inline-flex items-center gap-1 rounded-full py-0.5 transition-colors hover:text-[#1d9bf0]"
               >
                 <MessageCircle className="h-[15px] w-[15px]" />
-                <span className="tabular-nums">{commentCount}</span>
+                <span className="tabular-nums">{formatSocialCount(commentCount)}</span>
               </button>
               <button
                 type="button"
@@ -263,7 +300,7 @@ export const XApp: React.FC<{
               >
                 <Repeat2 className="h-[15px] w-[15px]" />
                 {post.reposts > 0 && (
-                  <span className="tabular-nums">{post.reposts}</span>
+                  <span className="tabular-nums">{formatSocialCount(post.reposts)}</span>
                 )}
               </button>
               <button
@@ -278,7 +315,7 @@ export const XApp: React.FC<{
               >
                 <Heart className={`h-[15px] w-[15px] ${post.liked ? 'fill-pink-600' : ''}`} />
                 {post.likes > 0 && (
-                  <span className="tabular-nums">{post.likes}</span>
+                  <span className="tabular-nums">{formatSocialCount(post.likes)}</span>
                 )}
               </button>
               <button
@@ -360,6 +397,7 @@ export const XApp: React.FC<{
                   <span className="text-[14.5px] font-bold text-[#0f1419]">
                     {selectedPost.author}
                   </span>
+                  {isVerifiedAccount(selectedPost.accountId) && <VerifiedBadge />}
                 </div>
                 <p className="text-[12.5px] text-[#536471]">{selectedPost.handle}</p>
               </div>
@@ -384,13 +422,21 @@ export const XApp: React.FC<{
               {selectedPost.reposts > 0 && (
                 <>
                   {' '}
-                  · <strong className="text-[#0f1419]">{selectedPost.reposts}</strong> Reposts
+                  ·{' '}
+                  <strong className="text-[#0f1419]">
+                    {formatSocialCount(selectedPost.reposts)}
+                  </strong>{' '}
+                  Reposts
                 </>
               )}
               {selectedPost.likes > 0 && (
                 <>
                   {' '}
-                  · <strong className="text-[#0f1419]">{selectedPost.likes}</strong> Likes
+                  ·{' '}
+                  <strong className="text-[#0f1419]">
+                    {formatSocialCount(selectedPost.likes)}
+                  </strong>{' '}
+                  Likes
                 </>
               )}
             </p>
@@ -398,7 +444,7 @@ export const XApp: React.FC<{
             <div className="flex items-center justify-around pt-2.5 text-[#536471]">
               <span className="inline-flex items-center gap-1.5 text-[12.5px]">
                 <MessageCircle className="h-4.5 w-4.5" />
-                <span className="tabular-nums">{comments.length}</span>
+                <span className="tabular-nums">{formatSocialCount(comments.length)}</span>
               </span>
               <button
                 type="button"
@@ -409,7 +455,9 @@ export const XApp: React.FC<{
               >
                 <Repeat2 className="h-4.5 w-4.5" />
                 {selectedPost.reposts > 0 && (
-                  <span className="tabular-nums">{selectedPost.reposts}</span>
+                  <span className="tabular-nums">
+                    {formatSocialCount(selectedPost.reposts)}
+                  </span>
                 )}
               </button>
               <button
@@ -421,7 +469,9 @@ export const XApp: React.FC<{
               >
                 <Heart className={`h-4.5 w-4.5 ${selectedPost.liked ? 'fill-pink-600' : ''}`} />
                 {selectedPost.likes > 0 && (
-                  <span className="tabular-nums">{selectedPost.likes}</span>
+                  <span className="tabular-nums">
+                    {formatSocialCount(selectedPost.likes)}
+                  </span>
                 )}
               </button>
               <button
@@ -459,8 +509,11 @@ export const XApp: React.FC<{
                       </div>
                     )}
                     <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-1.5 text-[12.5px]">
+                      <div className="flex items-center gap-1 text-[12.5px]">
                         <span className="font-bold text-[#0f1419]">{c.author}</span>
+                        {isVerifiedAccount(c.accountId) && (
+                          <VerifiedBadge className="h-[13px] w-[13px]" />
+                        )}
                         <span className="truncate text-[#536471]">{c.handle}</span>
                         <span className="shrink-0 text-[#536471]">· {c.time}</span>
                       </div>
@@ -529,6 +582,7 @@ export const XApp: React.FC<{
                 <p className="text-[15px] font-bold leading-tight">
                   {selectedAccount.name}
                 </p>
+                {selectedAccount.verified && <VerifiedBadge />}
                 {isSelf && (
                   <span className="rounded bg-zinc-100 px-1.5 py-0.5 text-[10px] font-semibold text-zinc-700">
                     You
@@ -588,8 +642,11 @@ export const XApp: React.FC<{
                 </button>
               )}
             </div>
-            <div className="mt-2 flex items-center gap-2">
+            <div className="mt-2 flex items-center gap-1.5">
               <h2 className="text-[18px] font-bold">{selectedAccount.name}</h2>
+              {selectedAccount.verified && (
+                <VerifiedBadge className="h-[17px] w-[17px]" />
+              )}
               {isSelf && (
                 <span className="rounded-md bg-sky-50 px-2 py-0.5 text-[10.5px] font-semibold text-[#1d9bf0]">
                   Signed in
@@ -668,9 +725,14 @@ export const XApp: React.FC<{
             >
               {renderAvatar(activeDmAccount.id, activeDmAccount.name, 'h-8 w-8')}
               <div>
-                <p className="text-[14px] font-bold leading-tight">
-                  {activeDmAccount.name}
-                </p>
+                <div className="flex items-center gap-1">
+                  <p className="text-[14px] font-bold leading-tight">
+                    {activeDmAccount.name}
+                  </p>
+                  {activeDmAccount.verified && (
+                    <VerifiedBadge className="h-[13px] w-[13px]" />
+                  )}
+                </div>
                 <p className="text-[11px] text-[#536471]">
                   {activeDmAccount.xHandle}
                 </p>
@@ -921,6 +983,7 @@ export const XApp: React.FC<{
                       <span className="truncate text-[14px] font-bold text-[#0f1419]">
                         {acc.name}
                       </span>
+                      {acc.verified && <VerifiedBadge />}
                       {isSelf && (
                         <span className="shrink-0 rounded bg-sky-50 px-1.5 py-0.5 text-[10px] font-semibold text-[#1d9bf0]">
                           You
@@ -1056,6 +1119,7 @@ export const XApp: React.FC<{
                           <span className="truncate text-[14px] font-bold text-[#0f1419]">
                             {acc.name}
                           </span>
+                          {acc.verified && <VerifiedBadge className="h-[13px] w-[13px]" />}
                           <span className="truncate text-[12px] text-[#536471]">
                             {acc.xHandle}
                           </span>
@@ -1476,6 +1540,7 @@ const IG_UNACCESSIBLE_IDS = new Set([
   'seoyun',
   'eunji',
   'chaewon',
+  'twinskulls',
 ]);
 
 export const InstagramApp: React.FC<{
@@ -1526,6 +1591,9 @@ export const InstagramApp: React.FC<{
   const [selectedPostId, setSelectedPostId] = useState<string | null>(null);
   const [commentDraft, setCommentDraft] = useState('');
   const [activeStoryAccountId, setActiveStoryAccountId] = useState<string | null>(null);
+  const [storyReplyDraft, setStoryReplyDraft] = useState('');
+  const [likedStoryIds, setLikedStoryIds] = useState<Record<string, boolean>>({});
+  const [storySentNotice, setStorySentNotice] = useState(false);
   const [query, setQuery] = useState('');
   const [activityRead, setActivityRead] = useState(false);
   const [isRefreshing, setIsRefreshing] = useState(false);
@@ -1637,7 +1705,16 @@ export const InstagramApp: React.FC<{
     const peerId = activeDmAccountId;
     const replyText = nextDmStep.text;
     const replyTime = nextDmStep.time;
-    const initialPauseMs = dmScriptIndex === 0 ? 550 : 1050;
+    const isMinseokThread = peerId === 'minseok';
+    const initialPauseMs = isMinseokThread
+      ? dmScriptIndex === 0
+        ? 900
+        : 1600
+      : dmScriptIndex === 0
+      ? 550
+      : 1050;
+    const charDelayMs = isMinseokThread ? 36 : 22;
+    const preSendPauseMs = isMinseokThread ? 360 : 240;
 
     setIsDmAutoTyping(true);
     setIsPressingDmSend(false);
@@ -1666,9 +1743,9 @@ export const InstagramApp: React.FC<{
               setIsDmAutoTyping(false);
               onSendDmRef.current?.(peerId, replyText, replyTime);
             }, 180);
-          }, 240);
+          }, preSendPauseMs);
         }
-      }, 22);
+      }, charDelayMs);
     }, initialPauseMs);
 
     return () => {
@@ -1763,8 +1840,11 @@ export const InstagramApp: React.FC<{
             >
               {renderIgAvatar(selectedPost.accountId, selectedPost.user, 'h-8 w-8')}
               <div>
-                <p className="text-[13.5px] font-semibold text-[#0f1419]">
-                  {selectedPost.user}
+                <p className="flex items-center gap-1 text-[13.5px] font-semibold text-[#0f1419]">
+                  <span>{selectedPost.user}</span>
+                  {isVerifiedAccount(selectedPost.accountId) && (
+                    <VerifiedBadge className="h-[13px] w-[13px]" />
+                  )}
                 </p>
                 <p className="text-[11px] text-[#536471]">{selectedPost.location}</p>
               </div>
@@ -1817,7 +1897,8 @@ export const InstagramApp: React.FC<{
             <div className="px-4 pt-2 text-[13px]">
               {selectedPost.likes > 0 && (
                 <p className="font-semibold tabular-nums">
-                  {selectedPost.likes} {selectedPost.likes === 1 ? 'like' : 'likes'}
+                  {formatSocialCount(selectedPost.likes)}{' '}
+                  {selectedPost.likes === 1 ? 'like' : 'likes'}
                 </p>
               )}
               <p className="mt-0.5">
@@ -1915,6 +1996,7 @@ export const InstagramApp: React.FC<{
               <ChevronLeft className="h-5 w-5" />
             </button>
             <span className="text-[15px] font-bold">{selectedAccount.igHandle}</span>
+            {selectedAccount.verified && <VerifiedBadge />}
             {isSelf && (
               <span className="rounded bg-zinc-100 px-1.5 py-0.5 text-[10px] font-semibold text-zinc-700">
                 You
@@ -2335,7 +2417,12 @@ export const InstagramApp: React.FC<{
                   >
                     {renderIgAvatar(post.accountId, post.user, 'h-8 w-8')}
                     <div>
-                      <p className="text-[13px] font-bold text-[#0f1419]">{post.user}</p>
+                      <p className="flex items-center gap-1 text-[13px] font-bold text-[#0f1419]">
+                        <span>{post.user}</span>
+                        {isVerifiedAccount(post.accountId) && (
+                          <VerifiedBadge className="h-[13px] w-[13px]" />
+                        )}
+                      </p>
                       <p className="text-[11px] text-[#536471]">{post.location}</p>
                     </div>
                   </button>
@@ -2402,7 +2489,8 @@ export const InstagramApp: React.FC<{
                   <div className="px-3.5 pt-1.5 text-[13px]">
                     {post.likes > 0 && (
                       <p className="font-bold tabular-nums">
-                        {post.likes} {post.likes === 1 ? 'like' : 'likes'}
+                        {formatSocialCount(post.likes)}{' '}
+                        {post.likes === 1 ? 'like' : 'likes'}
                       </p>
                     )}
                     <p className="mt-0.5 text-[#0f1419]">
@@ -2458,6 +2546,7 @@ export const InstagramApp: React.FC<{
                       <p className="truncate text-[14px] font-bold text-[#0f1419]">
                         {acc.igHandle}
                       </p>
+                      {acc.verified && <VerifiedBadge />}
                       {isSelf && (
                         <span className="shrink-0 rounded bg-zinc-100 px-1.5 py-0.5 text-[10px] font-semibold text-zinc-700">
                           You
@@ -2773,119 +2862,212 @@ export const InstagramApp: React.FC<{
       {/* Story Overlay */}
       {activeStoryAccount && (
         <div
-          onClick={() => setActiveStoryAccountId(null)}
-          className="absolute inset-0 z-30 flex flex-col justify-between overflow-hidden bg-black pt-[90px] pb-6"
+          onClick={() => {
+            setActiveStoryAccountId(null);
+            setStoryReplyDraft('');
+            setStorySentNotice(false);
+          }}
+          className="absolute inset-0 z-30 flex flex-col justify-between overflow-hidden bg-black pt-[52px] pb-6"
         >
-          {activeStoryItem?.imageUrl ? (
-            <>
-              <img
-                src={activeStoryItem.imageUrl}
-                alt={activeStoryItem.caption}
-                className="absolute inset-0 h-full w-full object-cover"
-              />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/75 via-transparent to-black/85" />
-            </>
-          ) : (
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-indigo-950 via-slate-900 to-black" />
-          )}
+          {/* Media Layer */}
+          <div className="relative flex-1 overflow-hidden bg-black">
+            {activeStoryItem?.imageUrl ? (
+              <>
+                <img
+                  src={activeStoryItem.imageUrl}
+                  alt={activeStoryItem.caption}
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/70 via-transparent to-black/75" />
+              </>
+            ) : (
+              <div className="pointer-events-none absolute inset-0 bg-black" />
+            )}
 
-          {/* Top Progress & Author Bar */}
-          <div className="relative z-10 px-4">
-            <div className="mb-3 h-[2.5px] w-full overflow-hidden rounded-full bg-white/30">
-              <div className="h-full w-full rounded-full bg-white" />
-            </div>
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2.5">
-                <div
-                  className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-full border border-white/30 text-[11px] font-bold text-white"
-                  style={{
-                    background: `linear-gradient(135deg, ${activeStoryAccount.avatarPalette[0]}, ${activeStoryAccount.avatarPalette[1]})`,
-                  }}
-                >
-                  {activeStoryAccount.avatarUrl ? (
-                    <img
-                      src={activeStoryAccount.avatarUrl}
-                      alt={activeStoryAccount.name}
-                      className="h-full w-full object-cover"
-                    />
-                  ) : (
-                    activeStoryAccount.name[0]
-                  )}
-                </div>
-                <div>
-                  <div className="flex items-center gap-1.5">
-                    <span className="text-[13.5px] font-semibold text-white">
-                      {activeStoryAccount.igHandle}
-                    </span>
-                    {activeStoryItem && (
-                      <span className="text-[11.5px] text-white/70">
-                        {activeStoryItem.time}
-                      </span>
+            {/* Top Progress & Author Bar */}
+            <div className="relative z-10 px-3 pt-1">
+              <div className="mb-2.5 h-[2px] w-full overflow-hidden rounded-full bg-white/30">
+                <div className="h-full w-full rounded-full bg-white" />
+              </div>
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex min-w-0 items-center gap-2.5">
+                  <div
+                    className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full text-[11px] font-bold text-white"
+                    style={{
+                      background: `linear-gradient(135deg, ${activeStoryAccount.avatarPalette[0]}, ${activeStoryAccount.avatarPalette[1]})`,
+                    }}
+                  >
+                    {activeStoryAccount.avatarUrl ? (
+                      <img
+                        src={activeStoryAccount.avatarUrl}
+                        alt={activeStoryAccount.name}
+                        className="h-full w-full object-cover"
+                      />
+                    ) : (
+                      activeStoryAccount.name[0]
                     )}
                   </div>
-                  {activeStoryItem?.location && (
-                    <p className="text-[11px] text-white/80">
-                      {activeStoryItem.location}
-                    </p>
-                  )}
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-1.5">
+                      <span className="truncate text-[13.5px] font-semibold text-white">
+                        {activeStoryAccount.igHandle}
+                      </span>
+                      {activeStoryItem && (
+                        <span className="shrink-0 text-[12.5px] font-normal text-white/70">
+                          {activeStoryItem.time}
+                        </span>
+                      )}
+                    </div>
+                    {activeStoryItem?.location && (
+                      <p className="truncate text-[10.5px] text-white/75">
+                        {activeStoryItem.location}
+                      </p>
+                    )}
+                  </div>
+                </div>
+
+                <div className="flex shrink-0 items-center gap-1">
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                    }}
+                    aria-label="Story options"
+                    className="flex h-8 w-8 items-center justify-center rounded-full text-white/90 hover:bg-white/10"
+                  >
+                    <MoreVertical className="h-4.5 w-4.5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setActiveStoryAccountId(null);
+                      setStoryReplyDraft('');
+                      setStorySentNotice(false);
+                    }}
+                    aria-label="Close story"
+                    className="flex h-8 w-8 items-center justify-center rounded-full text-white/90 hover:bg-white/10"
+                  >
+                    <X className="h-4.5 w-4.5" />
+                  </button>
                 </div>
               </div>
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setActiveStoryAccountId(null);
-                }}
-                aria-label="Close story"
-                className="flex h-8 w-8 items-center justify-center rounded-full bg-black/40 text-white hover:bg-black/60"
-              >
-                <X className="h-4 w-4" />
-              </button>
             </div>
-          </div>
 
-          {activeStoryItem ? (
-            <div className="relative z-10 flex flex-1 flex-col items-center justify-end px-5 pb-4">
-              {activeStoryItem.taggedHandle && (
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setActiveStoryAccountId(null);
-                    if (activeStoryItem.taggedAccountId) {
-                      setSelectedAccountId(activeStoryItem.taggedAccountId);
-                      onSelectProfile?.(activeStoryItem.taggedAccountId);
-                    }
-                  }}
-                  className="mb-4 rounded-xl border border-white/25 bg-black/65 px-3.5 py-1.5 text-[13.5px] font-bold tracking-tight text-white shadow-lg backdrop-blur-md transition-transform hover:scale-105"
-                >
-                  {activeStoryItem.taggedHandle}
-                </button>
-              )}
-              <div className="w-full rounded-2xl border border-white/10 bg-black/55 px-4 py-3 text-center backdrop-blur-md">
-                <p className="text-[14px] font-medium text-white">
-                  {activeStoryItem.caption}
-                </p>
+            {/* Story Sticker / Caption Content */}
+            {activeStoryItem ? (
+              <div className="relative z-10 flex h-[calc(100%-64px)] flex-col items-center justify-end px-5 pb-5">
                 {activeStoryItem.taggedHandle && (
-                  <p className="mt-1 text-[11.5px] text-zinc-300">
-                    Dining with{' '}
-                    <span className="font-semibold text-white">
-                      {activeStoryItem.taggedHandle}
-                    </span>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setActiveStoryAccountId(null);
+                      setStoryReplyDraft('');
+                      setStorySentNotice(false);
+                      if (activeStoryItem.taggedAccountId) {
+                        setSelectedAccountId(activeStoryItem.taggedAccountId);
+                        onSelectProfile?.(activeStoryItem.taggedAccountId);
+                      }
+                    }}
+                    className="mb-2.5 rounded-lg bg-white/95 px-3 py-1 text-[12.5px] font-bold tracking-tight text-black shadow-md transition-transform hover:scale-105"
+                  >
+                    {activeStoryItem.taggedHandle}
+                  </button>
+                )}
+                {activeStoryItem.caption && (
+                  <p className="max-w-full text-center text-[15px] font-medium text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
+                    {activeStoryItem.caption}
                   </p>
                 )}
               </div>
-            </div>
-          ) : (
-            <div className="relative z-10 flex flex-1 items-center justify-center px-6">
-              <p className="text-center text-[15.5px] font-medium text-white/90">
-                {activeStoryAccount.bio}
-              </p>
-            </div>
-          )}
+            ) : (
+              <div className="relative z-10 flex h-[calc(100%-64px)] items-center justify-center px-6">
+                <p className="text-center text-[15.5px] font-medium text-white/90">
+                  {activeStoryAccount.bio}
+                </p>
+              </div>
+            )}
+          </div>
 
-          <div className="relative z-10 px-5 text-center text-[11px] text-white/55">
-            Tap anywhere to close
+          {/* Bottom Instagram Story Bar: "Send message" pill + Heart + Send */}
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative z-10 flex items-center gap-3 bg-black px-3.5 pt-3 pb-1"
+          >
+            <div className="flex min-h-[42px] flex-1 items-center rounded-full border border-white/35 px-4">
+              <input
+                type="text"
+                value={storyReplyDraft}
+                onChange={(e) => setStoryReplyDraft(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    e.preventDefault();
+                    const trimmed = storyReplyDraft.trim();
+                    if (!trimmed) return;
+                    onSendDm?.(
+                      activeStoryAccount.id,
+                      `Replied to story: ${trimmed}`
+                    );
+                    setStoryReplyDraft('');
+                    setStorySentNotice(true);
+                    setTimeout(() => setStorySentNotice(false), 1800);
+                  }
+                }}
+                placeholder={storySentNotice ? 'Sent' : 'Send message'}
+                className="w-full bg-transparent text-[13.5px] text-white outline-none placeholder:text-white/85"
+              />
+            </div>
+
+            {(() => {
+              const storyKey = activeStoryItem?.id ?? activeStoryAccount.id;
+              const isStoryLiked = Boolean(likedStoryIds[storyKey]);
+              return (
+                <button
+                  type="button"
+                  onClick={() =>
+                    setLikedStoryIds((prev) => ({
+                      ...prev,
+                      [storyKey]: !prev[storyKey],
+                    }))
+                  }
+                  aria-label="Like story"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center text-white transition-transform active:scale-90"
+                >
+                  <Heart
+                    className={`h-6 w-6 ${
+                      isStoryLiked ? 'fill-[#ff3040] text-[#ff3040]' : 'text-white'
+                    }`}
+                  />
+                </button>
+              );
+            })()}
+
+            <button
+              type="button"
+              onClick={() => {
+                const trimmed = storyReplyDraft.trim();
+                if (trimmed) {
+                  onSendDm?.(
+                    activeStoryAccount.id,
+                    `Replied to story: ${trimmed}`
+                  );
+                  setStoryReplyDraft('');
+                  setStorySentNotice(true);
+                  setTimeout(() => setStorySentNotice(false), 1800);
+                } else {
+                  const targetAcc = activeStoryAccount.id;
+                  setActiveStoryAccountId(null);
+                  setStoryReplyDraft('');
+                  setStorySentNotice(false);
+                  openDmWithAccount(targetAcc);
+                }
+              }}
+              aria-label="Send story reply"
+              className="flex h-9 w-9 shrink-0 items-center justify-center text-white transition-transform active:scale-90"
+            >
+              <Send className="h-5.5 w-5.5" />
+            </button>
           </div>
         </div>
       )}

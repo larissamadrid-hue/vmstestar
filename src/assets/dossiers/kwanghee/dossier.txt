@@ -13,5 +13,5 @@ detectiveNotes: Loud presence on X and Instagram; unreliable sense of danger, un
 chapter: 7
 trigger: ch7_minseok_statement
 time: Oct 27 · 10:05
-title: Ch. 07 Update — Presumed Murdered (Minseok Testimony)
-text: According to Ryu Minseok's precinct testimony, Kwanghee argued violently with both Kim Hyukkyu and Jaehyuk on Sunday night before being kicked out. Later that night he was lured to an abandoned house on the outskirts of town where the Rabbit killer held Minseok hostage, taunted Kwanghee over burn scars and his father's sins, and fired six gunshots after Kwanghee ordered Minseok to flee. Minseok saw only the Rabbit figure still standing before escaping into the woods.
+title: Ch. 07 Update — Missing (Minseok Testimony)
+text: According to Ryu Minseok's precinct testimony, Kwanghee argued violently with both Kim Hyukkyu and Jaehyuk on Sunday night before being kicked out. Later that night he was lured to an abandoned house on the outskirts of town where the Rabbit killer held Minseok hostage, taunted Kwanghee over burn scars and his father's sins, and fired six gunshots after Kwanghee ordered Minseok to flee. Minseok saw only the Rabbit figure still standing before escaping into the woods. No body has been recovered yet; Kwanghee remains officially listed as Missing pending precinct confirmation.

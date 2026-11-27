@@ -26,6 +26,7 @@ const ALL_APPS: { id: AppId; label: string }[] = [
   { id: 'whatsapp', label: 'WhatsApp' },
   { id: 'dossiers', label: 'Case Files' },
   { id: 'recorder', label: 'Voice Memos' },
+  { id: 'narrations', label: 'Narrations' },
 ];
 
 export const SpotlightSearch: React.FC<SpotlightSearchProps> = ({

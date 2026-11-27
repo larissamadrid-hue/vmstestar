@@ -2,6 +2,44 @@
 # Add new posts separated by ---
 # Drop images in this folder and set Image: filename.jpg (or Image: none)
 
+Chapter: 7
+Time: 18m
+Likes: 11
+Reposts: 2
+Image: none
+Text: why is everyone around here acting so weird lately?? nobody looks anyone in the eye anymore and every time I walk into a room people suddenly stop talking. it's seriously creeping me out.
+
+---
+
+Chapter: 7
+Time: 49m
+Likes: 14
+Reposts: 3
+Image: none
+Text: checked my bank balance again and I'm honestly struggling so bad with money right now. rent, groceries, grandma's meds... feels like I'm cornered and I might actually do something crazy if something doesn't give soon.
+Comments:
+jihoon | Jihoon | @jihoonjjjj | 34m | delete this before people start talking, text me if you need anything
+
+---
+
+Chapter: 7
+Time: 2h
+Likes: 9
+Reposts: 1
+Image: none
+Text: heard Jaehyuk pacing the hallway at 3 AM muttering to himself again. even the cashier down the street stared right through me this morning. everyone in this town is acting like they're hiding something.
+
+---
+
+Chapter: 6, 7
+Time: 1d
+Likes: 7
+Reposts: 0
+Image: none
+Text: people think being dead broke just means skipping meals, not sitting awake at 4 AM thinking crazy thoughts you wouldn't normally even consider.
+
+---
+
 Chapter: 1, 2, 3
 Time: 6h
 Likes: 51
@@ -20,7 +58,7 @@ Text: The police chief who questioned everyone yesterday is gone too...
 
 ---
 
-Chapter: 1, 2, 3, 4, 5, 6
+Chapter: 1, 2, 3, 4, 5, 6, 7
 Time: 3d
 Likes: 6
 Reposts: 0
@@ -32,7 +70,7 @@ jihoon | Jihoon | @jihoonjjjj | 3d | must be nice actually sleeping before sunri
 
 ---
 
-Chapter: 1, 2, 3, 4, 5, 6
+Chapter: 1, 2, 3, 4, 5, 6, 7
 Time: 6d
 Likes: 5
 Reposts: 0
@@ -43,7 +81,7 @@ minseok | Minseok | @minseok_keria | 6d | Suhwan!! We wanted to invite you for t
 
 ---
 
-Chapter: 1, 2, 3, 4, 5, 6
+Chapter: 1, 2, 3, 4, 5, 6, 7
 Time: 9d
 Likes: 4
 Reposts: 0
@@ -52,7 +90,7 @@ Text: rain.
 
 ---
 
-Chapter: 1, 2, 3, 4, 5, 6
+Chapter: 1, 2, 3, 4, 5, 6, 7
 Time: 295d
 Likes: 3
 Reposts: 0
@@ -61,7 +99,7 @@ Text: queued support twice, lost both in 18 minutes. logging off.
 
 ---
 
-Chapter: 1, 2, 3, 4, 5, 6
+Chapter: 1, 2, 3, 4, 5, 6, 7
 Time: 302d
 Likes: 5
 Reposts: 0
@@ -72,7 +110,7 @@ jihoon | Jihoon | @jihoonjjjj | 302d | just lock carry next time and steal their
 
 ---
 
-Chapter: 1, 2, 3, 4, 5, 6
+Chapter: 1, 2, 3, 4, 5, 6, 7
 Time: 308d
 Likes: 4
 Reposts: 0
@@ -81,7 +119,7 @@ Text: finally cleared the raid boss on solo queue without anyone typing in all c
 
 ---
 
-Chapter: 1, 2, 3, 4, 5, 6
+Chapter: 1, 2, 3, 4, 5, 6, 7
 Time: 314d
 Likes: 6
 Reposts: 0
@@ -92,7 +130,7 @@ minseok | Minseok | @minseok_keria | 314d | WAIT INVITE ME NEXT ROUND SUHWAN!!
 
 ---
 
-Chapter: 1, 2, 3, 4, 5, 6
+Chapter: 1, 2, 3, 4, 5, 6, 7
 Time: 318d
 Likes: 2
 Reposts: 0
@@ -101,7 +139,7 @@ Text: patch 14.3 ruined my main's scaling. switching back to single-player rpgs 
 
 ---
 
-Chapter: 1, 2, 3, 4, 5, 6
+Chapter: 1, 2, 3, 4, 5, 6, 7
 Time: 320d
 Likes: 7
 Reposts: 1
@@ -112,7 +150,7 @@ jihoon | Jihoon | @jihoonjjjj | 320d | how do you even lose a whole birth certif
 
 ---
 
-Chapter: 1, 2, 3, 4, 5, 6
+Chapter: 1, 2, 3, 4, 5, 6, 7
 Time: 323d
 Likes: 4
 Reposts: 0
@@ -121,7 +159,7 @@ Text: 45-minute ranked game wasted because our mid went afk after dying once at 
 
 ---
 
-Chapter: 1, 2, 3, 4, 5, 6
+Chapter: 1, 2, 3, 4, 5, 6, 7
 Time: 328d
 Likes: 5
 Reposts: 0
@@ -132,7 +170,7 @@ wooje | Wooje | @wooje_z | 328d | teach me how you don't accidentally hit sprint
 
 ---
 
-Chapter: 1, 2, 3, 4, 5, 6
+Chapter: 1, 2, 3, 4, 5, 6, 7
 Time: 334d
 Likes: 3
 Reposts: 0
@@ -141,7 +179,7 @@ Text: low ping at 2 AM hits different. nobody else awake to steal bandwidth.
 
 ---
 
-Chapter: 1, 2, 3, 4, 5, 6
+Chapter: 1, 2, 3, 4, 5, 6, 7
 Time: 341d
 Likes: 4
 Reposts: 0
@@ -150,7 +188,7 @@ Text: promo series 2-2. if we lose this next draft I'm uninstalling for the seme
 
 ---
 
-Chapter: 1, 2, 3, 4, 5, 6
+Chapter: 1, 2, 3, 4, 5, 6, 7
 Time: 348d
 Likes: 2
 Reposts: 0

@@ -453,5 +453,27 @@ export const AppIcon: React.FC<AppIconProps> = ({
           </svg>
         </div>
       );
+
+    case 'narrations':
+      return (
+        <div
+          className={baseClass}
+          style={{
+            ...style,
+            background: 'linear-gradient(180deg, #4338ca 0%, #1e1b4b 100%)',
+          }}
+        >
+          <svg viewBox="0 0 64 64" className="h-[74%] w-[74%]">
+            <rect x="13" y="14" width="38" height="36" rx="5" fill="#eef2ff" />
+            <rect x="13" y="14" width="9" height="36" rx="2" fill="#312e81" />
+            <circle cx="17.5" cy="22" r="1.5" fill="#a5b4fc" />
+            <circle cx="17.5" cy="32" r="1.5" fill="#a5b4fc" />
+            <circle cx="17.5" cy="42" r="1.5" fill="#a5b4fc" />
+            <line x1="27" y1="23" x2="45" y2="23" stroke="#312e81" strokeWidth="2.8" strokeLinecap="round" />
+            <line x1="27" y1="31" x2="43" y2="31" stroke="#4f46e5" strokeWidth="2.4" strokeLinecap="round" />
+            <line x1="27" y1="39" x2="39" y2="39" stroke="#6366f1" strokeWidth="2.4" strokeLinecap="round" />
+          </svg>
+        </div>
+      );
   }
 };

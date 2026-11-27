@@ -2,6 +2,41 @@
 # Add new posts separated by ---
 # Drop images in this folder and set Image: filename.jpg (or Image: none)
 
+Chapter: 7
+Time: 24m
+Likes: 19
+Reposts: 2
+Image: none
+Text: 0400 // R-4 
+Comments:
+siwoo | Siwoo | @sihaos | 17m | ACK-09. 
+dohyeon | Dohyeon | @dohyeon_v | 12m | 7-3-9 only.
+
+---
+
+Chapter: 7
+Time: 1h
+Likes: 14
+Reposts: 1
+Image: none
+Text: were gonna die THE GAMES THE HUNGER GAMES
+Comments:
+siwoo | Siwoo | @sihaos | 52m | yeah we gonna die
+
+---
+
+Chapter: 6, 7
+Time: 6h
+Likes: 412
+Reposts: 67
+Image: none
+Text: Imagine making a career out of gossiping over dead university students from a neon basement and calling it journalism. Some channels ought to vanish permanently.
+Comments:
+siwoo | Siwoo | @sihaos | 5h | actually sick in the head, someone needs to shoot them.
+ghost | Lena| @babytoujour | 5h | right? thats horrible. 
+
+---
+
 Chapter: 1, 2, 3, 4
 Time: 1d
 Likes: 642
@@ -40,7 +75,7 @@ ghost | miyeon | @miyeon_l | 18m | are you okay?? nobody actually blames you, ca
 ghost | lina | @lina_seoul | 11m | people on this app will blame anyone just for drama, ignore them ♡
 
 ---
-Chapter: 1, 2, 3, 4, 5, 6
+Chapter: 1, 2, 3, 4, 5, 6, 7
 Time: 3d
 Likes: 9
 Reposts: 1
@@ -51,7 +86,7 @@ wangho | Wangho | @wangho_98 | 3d | Stop overthinking everything at midnight.
 kwanghee | Kwanghee | @kwanghee_live | 3d | hey I'm always here for the company AND the top-shelf whiskey bro
 
 ---
-Chapter: 1, 2, 3, 4, 5, 6
+Chapter: 1, 2, 3, 4, 5, 6, 7
 Time: 6d
 Likes: 8
 Reposts: 0
@@ -59,7 +94,7 @@ Image: none
 Text:  Don't mistake me being generous for me trusting you.
 
 ---
-Chapter: 1, 2, 3, 4, 5, 6
+Chapter: 1, 2, 3, 4, 5, 6, 7
 Time: 9d
 Likes: 7
 Reposts: 0

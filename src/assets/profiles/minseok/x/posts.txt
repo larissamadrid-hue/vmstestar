@@ -2,6 +2,14 @@
 # Add new posts separated by ---
 # Drop images in this folder and set Image: filename.jpg (or Image: none)
 
+Chapter: 5, 6
+Time: 50m
+Likes: 392
+Reposts: 98
+Image: none
+Text: Disgusting people turning Minhyung's death into a true-crime livestream for views while his friends can barely breathe. Keep playing with real tragedy and see how fast you pay for it.
+
+---
 Chapter: 1, 2, 3, 4
 Time: 1d
 Likes: 88

@@ -1,9 +1,16 @@
 import {
+  BlackScreenSubtitleBeat,
   CharacterAccount,
   CharacterDossier,
   CharacterDossierUpdate,
   CharacterVitalStatus,
   IgPost,
+  JournalEntry,
+  JournalScriptedIntro,
+  MailItem,
+  MailScriptedCompose,
+  NarrationMemoItem,
+  NewsArticle,
   NoteItem,
   PhotoItem,
   PostComment,
@@ -15,6 +22,7 @@ import {
   WhatsAppChat,
   WhatsAppMessage,
 } from '../types/phone';
+import { resolveAssetUrl } from '../utils/assets';
 
 const galleryImageModules = import.meta.glob(
   '/src/assets/gallery/**/*.{png,jpg,jpeg,webp,gif,svg,avif}',
@@ -53,6 +61,26 @@ const dossierTextModules = import.meta.glob(
 
 const recordingTextModules = import.meta.glob(
   '/src/assets/recordings/*.txt',
+  { eager: true, query: '?raw', import: 'default' }
+) as Record<string, string>;
+
+const narrationTextModules = import.meta.glob(
+  '/src/assets/narrations/*.txt',
+  { eager: true, query: '?raw', import: 'default' }
+) as Record<string, string>;
+
+const emailTextModules = import.meta.glob(
+  '/src/assets/emails/*.txt',
+  { eager: true, query: '?raw', import: 'default' }
+) as Record<string, string>;
+
+const newsTextModules = import.meta.glob(
+  '/src/assets/news/*.txt',
+  { eager: true, query: '?raw', import: 'default' }
+) as Record<string, string>;
+
+const journalTextModules = import.meta.glob(
+  '/src/assets/journals/*.txt',
   { eager: true, query: '?raw', import: 'default' }
 ) as Record<string, string>;
 
@@ -204,7 +232,7 @@ function resolvePostImage(
     trimmed.startsWith('/') ||
     trimmed.startsWith('data:')
   ) {
-    return trimmed;
+    return resolveAssetUrl(trimmed);
   }
 
   return undefined;
@@ -1097,9 +1125,11 @@ export function loadDossiersForState(
   chapterId: number,
   profileAvatars: Record<string, string>,
   deadCharacterIds: string[] = [],
-  activeTriggers: string[] = []
+  activeTriggers: string[] = [],
+  missingCharacterIds: string[] = []
 ): CharacterDossier[] {
   const deadSet = new Set(deadCharacterIds.map((id) => id.trim().toLowerCase()));
+  const missingSet = new Set(missingCharacterIds.map((id) => id.trim().toLowerCase()));
   const triggerSet = new Set(activeTriggers.map((t) => t.trim().toLowerCase()));
   const dossiers: CharacterDossier[] = [];
 
@@ -1122,6 +1152,8 @@ export function loadDossiersForState(
     let status = normalizeVitalStatus(header.status);
     if (deadSet.has(id) || (deadFromChapter !== undefined && chapterId >= deadFromChapter)) {
       status = 'dead';
+    } else if (missingSet.has(id)) {
+      status = 'missing';
     }
 
     const effectiveDeadSet = new Set(deadSet);
@@ -1280,6 +1312,650 @@ export function loadRecordingScript(idKey: string): VoiceRecordingItem | null {
     lines,
   };
 }
+
+const NARRATION_KNOWN_KEYS = new Set([
+  'id',
+  'chapter',
+  'chapters',
+  'capitulo',
+  'capítulo',
+  'title',
+  'titulo',
+  'título',
+  'location',
+  'local',
+  'datetime',
+  'date',
+  'data',
+  'summary',
+  'resumo',
+  'kind',
+  'tipo',
+  'speaker',
+  'falante',
+  'text',
+  'texto',
+]);
+
+export function loadNarrationMemo(idKey: string): NarrationMemoItem | null {
+  const normalizedKey = idKey.trim().toLowerCase();
+
+  for (const [filePath, raw] of Object.entries(narrationTextModules)) {
+    const filename = filePath.split('/').pop()?.toLowerCase() ?? '';
+    if (!filename || filename === 'readme.txt') continue;
+
+    const cleanedLines = raw
+      .replace(/\r\n/g, '\n')
+      .split('\n')
+      .filter((line) => !line.trimStart().startsWith('#'));
+
+    const blocks = cleanedLines.join('\n').split(/^\s*---\s*$/m);
+    const parsed: Record<string, string>[] = [];
+
+    for (const block of blocks) {
+      const lines = block
+        .split('\n')
+        .map((l) => l.trimEnd())
+        .filter((l) => l.trim().length > 0);
+      if (lines.length === 0) continue;
+
+      const fields: Record<string, string> = {};
+      let currentKey: string | null = null;
+      for (const line of lines) {
+        const match = line.match(/^([A-Za-zÀ-ÿ0-9_ -]+?):\s*(.*)$/);
+        const candidateKey = match ? match[1].trim().toLowerCase() : '';
+        if (match && NARRATION_KNOWN_KEYS.has(candidateKey)) {
+          currentKey = candidateKey;
+          fields[currentKey] = match[2].trim();
+        } else if (currentKey) {
+          fields[currentKey] = `${fields[currentKey]}\n${line.trim()}`.trim();
+        }
+      }
+      if (Object.keys(fields).length > 0) {
+        parsed.push(fields);
+      }
+    }
+
+    if (parsed.length === 0) continue;
+
+    const header = parsed[0];
+    const fileSlug = filename.replace(/\.txt$/i, '');
+    const id = (header.id ?? fileSlug).trim();
+    if (id.toLowerCase() !== normalizedKey && fileSlug !== normalizedKey) {
+      continue;
+    }
+
+    const chapter = parseNumber(
+      header.chapter ?? header.chapters ?? header.capitulo ?? header['capítulo'],
+      1
+    );
+    const title = (header.title ?? header.titulo ?? header['título'] ?? 'Narration').trim();
+    const location = (header.location ?? header.local ?? 'Gyeong-gwan').trim();
+    const dateTime = (header.datetime ?? header.date ?? header.data ?? '').trim();
+    const summary = (header.summary ?? header.resumo ?? '').trim();
+
+    const beats: BlackScreenSubtitleBeat[] = [];
+    parsed.slice(1).forEach((fields, idx) => {
+      const rawKind = (fields.kind ?? fields.tipo ?? 'narration').trim().toLowerCase();
+      const kind: 'narration' | 'dialogue' =
+        rawKind === 'dialogue' || rawKind === 'dialogo' || rawKind === 'diálogo' || rawKind === 'fala'
+          ? 'dialogue'
+          : 'narration';
+      const speaker = (fields.speaker ?? fields.falante ?? '').trim() || undefined;
+      const text = (fields.text ?? fields.texto ?? '').trim();
+      if (!text) return;
+      beats.push({
+        id: `${id}-beat-${idx + 1}`,
+        kind,
+        speaker: kind === 'dialogue' ? speaker : undefined,
+        text,
+      });
+    });
+
+    return {
+      id,
+      chapter,
+      title,
+      location,
+      dateTime,
+      summary,
+      beats,
+    };
+  }
+
+  return null;
+}
+
+const EMAIL_HEADER_KEYS = new Set([
+  'id',
+  'type',
+  'tipo',
+  'category',
+  'categoria',
+  'order',
+  'ordem',
+  'from',
+  'de',
+  'email',
+  'to',
+  'para',
+  'subject',
+  'assunto',
+  'preview',
+  'previa',
+  'prévia',
+  'time',
+  'hora',
+  'unread',
+  'naolido',
+  'quickreplylabel',
+  'quick_reply_label',
+  'audioattachment',
+  'audio_attachment',
+  'body',
+  'corpo',
+  'text',
+  'texto',
+]);
+
+function parseEmailFile(raw: string): Record<string, string> {
+  const lines = raw.replace(/\r\n/g, '\n').split('\n');
+  const fields: Record<string, string> = {};
+  let inBody = false;
+  const bodyLines: string[] = [];
+  let currentKey: string | null = null;
+
+  for (const line of lines) {
+    if (inBody) {
+      bodyLines.push(line.trimEnd());
+      continue;
+    }
+
+    if (line.trimStart().startsWith('#')) continue;
+    if (line.trim().length === 0) continue;
+
+    const match = line.match(/^([A-Za-zÀ-ÿ0-9_ -]+?):\s*(.*)$/);
+    const candidateKey = match ? match[1].trim().toLowerCase() : '';
+    if (match && EMAIL_HEADER_KEYS.has(candidateKey)) {
+      if (
+        candidateKey === 'body' ||
+        candidateKey === 'corpo' ||
+        candidateKey === 'text' ||
+        candidateKey === 'texto'
+      ) {
+        inBody = true;
+        if (match[2].trim().length > 0) {
+          bodyLines.push(match[2].trim());
+        }
+      } else {
+        currentKey = candidateKey;
+        fields[currentKey] = match[2].trim();
+      }
+    } else if (currentKey) {
+      fields[currentKey] = `${fields[currentKey]}\n${line.trim()}`.trim();
+    }
+  }
+
+  const joinedBody = bodyLines.join('\n').replace(/^\n+/, '').replace(/\n+$/, '');
+  if (joinedBody) {
+    fields.body = joinedBody;
+  }
+
+  return fields;
+}
+
+function buildMailItemFromFields(
+  fields: Record<string, string>,
+  fallbackId: string,
+  recordingResolver?: (recordingId: string) => VoiceRecordingItem | undefined
+): MailItem {
+  const audioId = (fields.audioattachment ?? fields.audio_attachment ?? '').trim();
+  const quickReply = (fields.quickreplylabel ?? fields.quick_reply_label ?? '').trim();
+
+  return {
+    id: (fields.id ?? fallbackId).trim(),
+    from: (fields.from ?? fields.de ?? '').trim(),
+    email: (fields.email ?? '').trim(),
+    subject: (fields.subject ?? fields.assunto ?? '').trim(),
+    preview: (fields.preview ?? fields.previa ?? fields['prévia'] ?? '').trim(),
+    body: fields.body ?? '',
+    time: (fields.time ?? fields.hora ?? '').trim(),
+    unread: parseBoolean(fields.unread ?? fields.naolido),
+    quickReplyLabel: quickReply || undefined,
+    audioAttachment:
+      audioId && recordingResolver ? recordingResolver(audioId) : undefined,
+  };
+}
+
+export function loadInitialMails(): MailItem[] {
+  const entries: { order: number; mail: MailItem }[] = [];
+
+  for (const [filePath, raw] of Object.entries(emailTextModules)) {
+    const filename = filePath.split('/').pop()?.toLowerCase() ?? '';
+    if (!filename || filename === 'readme.txt') continue;
+
+    const fields = parseEmailFile(raw);
+    const type = (fields.type ?? fields.tipo ?? 'inbox').trim().toLowerCase();
+    const category = (fields.category ?? fields.categoria ?? '').trim().toLowerCase();
+    if (type !== 'inbox' || category !== 'initial') continue;
+
+    const fileSlug = filename.replace(/\.txt$/i, '');
+    const order = parseNumber(fields.order ?? fields.ordem, 999);
+    entries.push({
+      order,
+      mail: buildMailItemFromFields(fields, fileSlug),
+    });
+  }
+
+  return entries
+    .sort((a, b) => a.order - b.order || a.mail.id.localeCompare(b.mail.id))
+    .map((e) => e.mail);
+}
+
+export function loadEmailById(
+  idKey: string,
+  recordingResolver?: (recordingId: string) => VoiceRecordingItem | undefined
+): MailItem | null {
+  const normalizedKey = idKey.trim().toLowerCase();
+
+  for (const [filePath, raw] of Object.entries(emailTextModules)) {
+    const filename = filePath.split('/').pop()?.toLowerCase() ?? '';
+    if (!filename || filename === 'readme.txt') continue;
+
+    const fields = parseEmailFile(raw);
+    const type = (fields.type ?? fields.tipo ?? 'inbox').trim().toLowerCase();
+    if (type !== 'inbox') continue;
+
+    const fileSlug = filename.replace(/\.txt$/i, '');
+    const id = (fields.id ?? fileSlug).trim();
+    if (id.toLowerCase() !== normalizedKey && fileSlug !== normalizedKey) {
+      continue;
+    }
+
+    return buildMailItemFromFields(fields, fileSlug, recordingResolver);
+  }
+
+  return null;
+}
+
+export function loadComposeMailById(idKey: string): MailScriptedCompose | null {
+  const normalizedKey = idKey.trim().toLowerCase();
+
+  for (const [filePath, raw] of Object.entries(emailTextModules)) {
+    const filename = filePath.split('/').pop()?.toLowerCase() ?? '';
+    if (!filename || filename === 'readme.txt') continue;
+
+    const fields = parseEmailFile(raw);
+    const type = (fields.type ?? fields.tipo ?? 'inbox').trim().toLowerCase();
+    if (type !== 'compose') continue;
+
+    const fileSlug = filename.replace(/\.txt$/i, '');
+    const id = (fields.id ?? fileSlug).trim();
+    if (id.toLowerCase() !== normalizedKey && fileSlug !== normalizedKey) {
+      continue;
+    }
+
+    return {
+      id,
+      to: (fields.to ?? fields.para ?? '').trim(),
+      subject: (fields.subject ?? fields.assunto ?? '').trim(),
+      body: fields.body ?? '',
+      time: (fields.time ?? fields.hora ?? '').trim(),
+    };
+  }
+
+  return null;
+}
+
+const NEWS_KNOWN_KEYS = new Set([
+  'id',
+  'order',
+  'ordem',
+  'source',
+  'fonte',
+  'headline',
+  'manchete',
+  'title',
+  'titulo',
+  'título',
+  'byline',
+  'autor',
+  'heading',
+  'subtitulo',
+  'subtítulo',
+  'text',
+  'texto',
+  'paragraphs',
+  'paragrafos',
+  'parágrafos',
+  'body',
+]);
+
+export function loadNewsArticles(): NewsArticle[] {
+  const entries: { order: number; article: NewsArticle }[] = [];
+
+  for (const [filePath, raw] of Object.entries(newsTextModules)) {
+    const filename = filePath.split('/').pop()?.toLowerCase() ?? '';
+    if (!filename || filename === 'readme.txt') continue;
+
+    const cleanedLines = raw
+      .replace(/\r\n/g, '\n')
+      .split('\n')
+      .filter((line) => !line.trimStart().startsWith('#'));
+
+    const blocks = cleanedLines.join('\n').split(/^\s*---\s*$/m);
+    if (blocks.length === 0) continue;
+
+    const parseNewsBlock = (blockText: string): Record<string, string> => {
+      const lines = blockText.split('\n').map((l) => l.trimEnd());
+      const fields: Record<string, string> = {};
+      let currentKey: string | null = null;
+      let multilineBuffer: string[] = [];
+
+      const flushMultiline = () => {
+        if (currentKey && multilineBuffer.length > 0) {
+          fields[currentKey] = multilineBuffer
+            .join('\n')
+            .replace(/^\n+/, '')
+            .replace(/\n+$/, '');
+        }
+        multilineBuffer = [];
+      };
+
+      for (const line of lines) {
+        const match = line.match(/^([A-Za-zÀ-ÿ0-9_ -]+?):\s*(.*)$/);
+        const candidateKey = match ? match[1].trim().toLowerCase() : '';
+        if (match && NEWS_KNOWN_KEYS.has(candidateKey)) {
+          flushMultiline();
+          currentKey = candidateKey;
+          if (match[2].trim().length > 0) {
+            multilineBuffer.push(match[2].trim());
+          } else {
+            fields[currentKey] = '';
+          }
+        } else if (currentKey) {
+          multilineBuffer.push(line.trim());
+        }
+      }
+      flushMultiline();
+
+      return fields;
+    };
+
+    const parsedBlocks = blocks
+      .map(parseNewsBlock)
+      .filter((f) => Object.keys(f).length > 0);
+    if (parsedBlocks.length === 0) continue;
+
+    const header = parsedBlocks[0];
+    const fileSlug = filename.replace(/\.txt$/i, '');
+    const id = (header.id ?? fileSlug).trim();
+    const order = parseNumber(header.order ?? header.ordem, 999);
+    const source = (header.source ?? header.fonte ?? '').trim();
+    const headline = (
+      header.headline ??
+      header.manchete ??
+      header.title ??
+      header.titulo ??
+      header['título'] ??
+      ''
+    ).trim();
+    const byline = (header.byline ?? header.autor ?? '').trim();
+
+    const sections = parsedBlocks
+      .slice(1)
+      .map((sec) => {
+        const heading = (
+          sec.heading ??
+          sec.subtitulo ??
+          sec['subtítulo'] ??
+          ''
+        ).trim();
+        const rawBody =
+          sec.text ??
+          sec.texto ??
+          sec.paragraphs ??
+          sec.paragrafos ??
+          sec['parágrafos'] ??
+          sec.body ??
+          '';
+        const paragraphs = rawBody
+          .split(/\n\s*\n/)
+          .map((p) => p.replace(/\n+/g, ' ').trim())
+          .filter(Boolean);
+        return {
+          heading,
+          paragraphs,
+        };
+      })
+      .filter((sec) => sec.paragraphs.length > 0);
+
+    if (!headline && sections.length === 0) continue;
+
+    entries.push({
+      order,
+      article: {
+        id,
+        source,
+        headline,
+        byline,
+        sections,
+      },
+    });
+  }
+
+  return entries
+    .sort((a, b) => a.order - b.order || a.article.id.localeCompare(b.article.id))
+    .map((e) => e.article);
+}
+
+const JOURNAL_KNOWN_KEYS = new Set([
+  'id',
+  'chapter',
+  'capitulo',
+  'capítulo',
+  'title',
+  'titulo',
+  'título',
+  'date',
+  'data',
+  'mood',
+  'humor',
+  'body',
+  'corpo',
+  'texto',
+  'text',
+  'prefilledtext',
+  'typedtext',
+]);
+
+function parseJournalFile(raw: string): Record<string, string> {
+  const cleanedLines = raw
+    .replace(/\r\n/g, '\n')
+    .split('\n')
+    .filter((line) => !line.trimStart().startsWith('#'));
+
+  const fields: Record<string, string> = {};
+  let currentKey: string | null = null;
+
+  for (const line of cleanedLines) {
+    const match = line.match(/^([A-Za-zÀ-ÿ0-9_ -]+?):\s*(.*)$/);
+    const candidateKey = match ? match[1].trim().toLowerCase() : '';
+    if (match && JOURNAL_KNOWN_KEYS.has(candidateKey)) {
+      currentKey = candidateKey;
+      fields[currentKey] = match[2].trim();
+    } else if (currentKey) {
+      fields[currentKey] = `${fields[currentKey]}\n${line.trim()}`.trim();
+    }
+  }
+
+  return fields;
+}
+
+function parseJournalAddendumsMap(): Map<string, string> {
+  const map = new Map<string, string>();
+  for (const [filePath, raw] of Object.entries(journalTextModules)) {
+    const filename = filePath.split('/').pop()?.toLowerCase() ?? '';
+    if (filename !== 'addendums.txt' && filename !== 'updates.txt') continue;
+    const cleanedLines = raw
+      .replace(/\r\n/g, '\n')
+      .split('\n')
+      .filter((line) => !line.trimStart().startsWith('#'));
+
+    const blocks = cleanedLines.join('\n').split(/^\s*---\s*$/m);
+    for (const block of blocks) {
+      const lines = block
+        .split('\n')
+        .map((l) => l.trimEnd())
+        .filter((l) => l.trim().length > 0);
+      if (lines.length === 0) continue;
+
+      const fields: Record<string, string> = {};
+      let currentKey: string | null = null;
+      for (const line of lines) {
+        const match = line.match(/^([A-Za-zÀ-ÿ0-9_ -]+?):\s*(.*)$/);
+        const candidateKey = match ? match[1].trim().toLowerCase() : '';
+        if (
+          match &&
+          (candidateKey === 'id' ||
+            candidateKey === 'text' ||
+            candidateKey === 'texto' ||
+            candidateKey === 'body')
+        ) {
+          currentKey = candidateKey;
+          fields[currentKey] = match[2].trim();
+        } else if (currentKey) {
+          fields[currentKey] = `${fields[currentKey]}\n${line.trim()}`.trim();
+        }
+      }
+      const id = fields.id?.trim().toLowerCase();
+      const text = fields.text ?? fields.texto ?? fields.body ?? '';
+      if (id && text) {
+        map.set(id, text);
+      }
+    }
+  }
+  return map;
+}
+
+export function loadJournalAddendumById(idKey: string): string | null {
+  const map = parseJournalAddendumsMap();
+  return map.get(idKey.trim().toLowerCase()) ?? null;
+}
+
+export function loadJournalByChapterList(): { chapter: number; entry: JournalEntry }[] {
+  const list: { chapter: number; entry: JournalEntry }[] = [];
+
+  for (const [filePath, raw] of Object.entries(journalTextModules)) {
+    const filename = filePath.split('/').pop()?.toLowerCase() ?? '';
+    if (
+      !filename ||
+      filename === 'readme.txt' ||
+      filename === 'addendums.txt' ||
+      filename === 'updates.txt'
+    )
+      continue;
+
+    const fields = parseJournalFile(raw);
+    const chapterMatch =
+      filename.match(/chapter(\d+)/i) ||
+      (fields.chapter ? [null, fields.chapter] : null);
+    const chapterNum = chapterMatch ? Number.parseInt(chapterMatch[1], 10) : 0;
+    if (!chapterNum) continue;
+
+    const id = fields.id || `j${chapterNum}`;
+    const title =
+      fields.title || fields.titulo || fields['título'] || `Day 0${chapterNum}`;
+    const date = fields.date || fields.data || '';
+    const mood = fields.mood || fields.humor || 'Focused';
+    const body =
+      fields.body || fields.corpo || fields.texto || fields.text || '';
+
+    list.push({
+      chapter: chapterNum,
+      entry: {
+        id,
+        title,
+        date,
+        mood,
+        body,
+      },
+    });
+  }
+
+  // Descending order so latest chapters appear first (e.g. 6 down to 1)
+  return list.sort((a, b) => b.chapter - a.chapter);
+}
+
+export function loadJournalEntryById(idKey: string): JournalEntry | null {
+  const targetId = idKey.trim().toLowerCase();
+  for (const [filePath, raw] of Object.entries(journalTextModules)) {
+    const filename = filePath.split('/').pop()?.toLowerCase() ?? '';
+    if (!filename || filename === 'readme.txt' || filename === 'addendums.txt')
+      continue;
+
+    const fields = parseJournalFile(raw);
+    const chapterMatch = filename.match(/chapter(\d+)/i);
+    const chapterNum = chapterMatch ? Number.parseInt(chapterMatch[1], 10) : 0;
+    const fileId = (
+      fields.id || (chapterNum ? `j${chapterNum}` : '')
+    ).toLowerCase();
+
+    if (fileId === targetId || filename.includes(targetId)) {
+      return {
+        id: fields.id || `j${chapterNum}`,
+        title:
+          fields.title ||
+          fields.titulo ||
+          fields['título'] ||
+          `Day 0${chapterNum}`,
+        date: fields.date || fields.data || '',
+        mood: fields.mood || fields.humor || 'Focused',
+        body:
+          fields.body || fields.corpo || fields.texto || fields.text || '',
+      };
+    }
+  }
+  return null;
+}
+
+export function loadJournalScriptedIntro(
+  idKey: string
+): JournalScriptedIntro | null {
+  const targetId = idKey.trim().toLowerCase();
+  for (const [filePath, raw] of Object.entries(journalTextModules)) {
+    const filename = filePath.split('/').pop()?.toLowerCase() ?? '';
+    if (!filename || filename === 'readme.txt' || filename === 'addendums.txt')
+      continue;
+
+    const fields = parseJournalFile(raw);
+    const chapterMatch = filename.match(/chapter(\d+)/i);
+    const chapterNum = chapterMatch ? Number.parseInt(chapterMatch[1], 10) : 0;
+    const fileId = (
+      fields.id || (chapterNum ? `j${chapterNum}` : '')
+    ).toLowerCase();
+
+    if (fileId === targetId || filename.includes(targetId)) {
+      const prefilledText = fields.prefilledtext ?? '';
+      const typedText = fields.typedtext ?? '';
+      if (!prefilledText && !typedText) return null;
+      return {
+        id: fields.id || `j${chapterNum}`,
+        title:
+          fields.title ||
+          fields.titulo ||
+          fields['título'] ||
+          `Day 0${chapterNum}`,
+        date: fields.date || fields.data || '',
+        mood: fields.mood || fields.humor || 'Cautious',
+        prefilledText,
+        typedText,
+      };
+    }
+  }
+  return null;
+}
+
 
 
 

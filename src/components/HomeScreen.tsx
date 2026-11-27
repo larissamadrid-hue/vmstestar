@@ -245,6 +245,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               {renderGridIcon({ id: 'recorder', label: 'Voice Memos' })}
               {dossiersUnlocked &&
                 renderGridIcon({ id: 'dossiers', label: 'Case Files' })}
+              {renderGridIcon({ id: 'narrations', label: 'Narrations' })}
             </div>
           </div>
         </motion.div>
